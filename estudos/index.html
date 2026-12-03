@@ -96,7 +96,7 @@ footer { margin-top: 4rem; color: var(--tinta-fraca); }
         <span class="seta" aria-hidden="true">→</span>
         <div class="destinos">
           <div class="ponto"><h3>Site</h3><p>Parcelas de cada cliente</p></div>
-          <div class="ponto"><h3>Power BI</h3><p>Média por cliente</p></div>
+          <div class="ponto"><h3>Power BI</h3><p>Resumo para o gerente</p></div>
         </div>
       </div>
     </section>
@@ -147,6 +147,37 @@ WHERE p.id IS NULL;</pre>
     </section>
 
     <section>
+      <h2>O painel que montei no Power BI</h2>
+      <p class="nota">São dois gráficos, com a média por cliente e por cidade, e quatro cartões. Cadastrei uma cliente e uma compra no banco, atualizei o painel, e os números mudaram. Os valores são de 3 de dezembro de 2026.</p>
+
+      <article class="pergunta">
+        <div><h3>Como está o crediário?</h3><p>Os quatro cartões do painel</p></div>
+        <div><table><tr><th scope="col">Cartão</th><th scope="col">Valor</th></tr><tr><td>Média das parcelas</td><td>R$ 106,36</td></tr><tr><td>Clientes cadastrados</td><td>7</td></tr></table></div>
+        <div><table><tr><th scope="col">Cartão</th><th scope="col">Valor</th></tr><tr><td>Aumento de limite</td><td>3</td></tr><tr><td>Sem compras</td><td>0</td></tr></table></div>
+      </article>
+
+      <article class="pergunta">
+        <div><h3>Quantos clientes ganham aumento de limite?</h3><p>Medida em DAX: conta quem tem média acima de R$ 100</p></div>
+        <pre tabindex="0" aria-label="Medida em DAX">Aumento de limite =
+COUNTROWS(
+  FILTER(
+    clientes,
+    CALCULATE(AVERAGE(parcelas[valor])) &gt; 100
+  )
+)</pre>
+        <div><table><tr><th scope="col">Cliente</th><th scope="col">Média</th></tr><tr><td>Elisa Melo</td><td>R$ 200</td></tr><tr><td>Carla Dias</td><td>R$ 150</td></tr><tr><td>Fábio Nunes</td><td>R$ 120</td></tr></table></div>
+      </article>
+
+      <article class="pergunta">
+        <div><h3>Quantos ainda não compraram?</h3><p>Medida em DAX: total de clientes menos os que já compraram</p></div>
+        <pre tabindex="0" aria-label="Medida em DAX">Sem compras =
+COUNTROWS(clientes)
+  - DISTINCTCOUNT(parcelas[cliente_id])</pre>
+        <div><table><tr><th scope="col">Clientes</th><th scope="col">Sem compras</th></tr><tr><td>7</td><td>0</td></tr></table></div>
+      </article>
+    </section>
+
+    <section>
       <h2>Erros que encontrei e resolvi</h2>
       <dl class="temas">
         <div><dt>O total deu 540, e o certo era 180</dt><dd>Os dados estavam triplicados, porque o comando de cadastro rodou três vezes.</dd><dd>Apaguei as repetições. No banco novo, a chave primária impede que aconteça de novo.</dd></div>
@@ -162,7 +193,7 @@ WHERE p.id IS NULL;</pre>
         <div><dt>Análise de requisitos</dt><dd>Três casos práticos: um crediário, uma academia e uma biblioteca.</dd><dd>Perguntas ao cliente, regras de negócio, requisitos, histórias de usuário e critérios de aceite.</dd></div>
         <div><dt>SQL</dt><dd>Consultas, filtros, somas, médias, agrupamentos e ligação entre tabelas.</dd><dd>SELECT, WHERE, LIKE, COUNT, SUM, AVG, GROUP BY, HAVING, ORDER BY, JOIN, LEFT JOIN, INSERT e DELETE.</dd></div>
         <div><dt>Python</dt><dd>Primeiro contato, com um script que lê os dados exportados do banco e gera um relatório no Excel.</dd><dd>Aprendi a ler o código e a completar partes dele.</dd></div>
-        <div><dt>Power BI</dt><dd>Relacionamento entre tabelas, gráfico de médias com linha de referência e dados lidos da nuvem.</dd><dd>Também usei o Power Query para trocar a planilha pelo banco.</dd></div>
+        <div><dt>Power BI</dt><dd>Um painel completo, com gráficos, cartões e dados lidos da nuvem.</dd><dd>Relacionamento entre tabelas, linha de referência, Power Query e primeiras medidas em DAX.</dd></div>
         <div><dt>Banco na nuvem</dt><dd>Criação de tabelas em PostgreSQL no Supabase, com chave primária e chave estrangeira.</dd><dd>Quem visita o site pode ler os dados, mas não pode alterar.</dd></div>
         <div><dt>Publicação</dt><dd>Código no GitHub e site no ar pelo GitHub Pages.</dd><dd>As páginas foram feitas com ajuda de inteligência artificial.</dd></div>
       </dl>
@@ -173,7 +204,7 @@ WHERE p.id IS NULL;</pre>
       <dl class="temas">
         <div><dt>1. SQL</dt><dd>Concluído</dd></div>
         <div><dt>2. Python e Pandas</dt><dd>A seguir: limpar uma planilha bagunçada</dd></div>
-        <div><dt>3. Power BI</dt><dd>Em andamento: terminar o painel do gerente</dd></div>
+        <div><dt>3. Power BI</dt><dd>Primeiro painel concluído</dd></div>
         <div><dt>4. Pipelines e ETL</dt><dd>Depois: automatizar o caminho dos dados</dd></div>
       </dl>
     </section>

@@ -23,7 +23,7 @@ Todos os clientes e valores são fictícios.
 3. **Publicação:** código no GitHub e site no ar pelo GitHub Pages.
 4. **Ligação com o banco:** o site passou a ler os dados direto do Supabase. Uma compra nova cadastrada no banco aparece ao recarregar a página.
 5. **Segurança:** o visitante pode ler os dados, mas não pode alterar. A gravação como visitante foi testada, e o banco recusou.
-6. **Power BI:** um painel passou a ler as mesmas tabelas do Supabase, com a média das parcelas por cliente. O arquivo do painel não está neste repositório.
+6. **Power BI:** um painel passou a ler as mesmas tabelas do Supabase, com dois gráficos (média por cliente e por cidade) e quatro cartões: média das parcelas, clientes cadastrados, aumento de limite e sem compras. Os dois últimos usam medidas em DAX, que estão na [página dos estudos](https://miguelfrancisca.github.io/site-crediario/estudos/). O arquivo do painel não está neste repositório.
 
 ## Como funciona
 
@@ -51,4 +51,4 @@ Com o endereço e a chave vazios no `config.js`, o site mostra dados de exemplo.
 
 ## Próximo passo
 
-Terminar o painel do Power BI, com os cartões de resumo e o filtro por cidade.
+Estudar Python e Pandas, começando por limpar uma planilha bagunçada.
