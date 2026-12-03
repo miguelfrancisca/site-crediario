@@ -18,6 +18,11 @@ CREATE TABLE parcelas (
 ALTER TABLE clientes ENABLE ROW LEVEL SECURITY;
 ALTER TABLE parcelas ENABLE ROW LEVEL SECURITY;
 
+-- O site (visitante anônimo) pode ler, mas não pode alterar nada.
+GRANT SELECT ON clientes, parcelas TO anon;
+CREATE POLICY "Leitura publica" ON clientes FOR SELECT TO anon USING (true);
+CREATE POLICY "Leitura publica" ON parcelas FOR SELECT TO anon USING (true);
+
 INSERT INTO clientes VALUES
   (1, 'Ana Souza', 'Hortolândia', 1000),
   (2, 'Bruno Lima', 'Campinas', 800),
