@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Estudos de Engenharia e Ciência de Dados</title>
+<meta name="description" content="O que estou aprendendo de SQL, Python, Power BI e banco de dados na nuvem, com exercícios práticos.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2317306b'/%3E%3Cpath d='M9 23V15M16 23V9M23 23v-5' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root {
+  --mesa: #d5e5dc;
+  --papel: #fbfdfb;
+  --tinta: #17306b;
+  --tinta-fraca: #42557a;
+  --linha: #9db3c9;
+  --vermelho: #b3202c;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--mesa); color: var(--tinta); font: 400 1.0625rem/1.55 Archivo, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.pagina { max-width: 64rem; margin: 0 auto; padding: 3rem 1.25rem; }
+h1, h2, h3, p, ul, dl, dd, pre { margin: 0; }
+h1 { max-width: 14em; font-size: clamp(2.375rem, 7.5vw, 4.25rem); line-height: 1; font-weight: 800; font-stretch: 80%; letter-spacing: -.02em; text-wrap: balance; }
+h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 800; font-stretch: 85%; text-wrap: balance; }
+h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 2px; }
+.intro { max-width: 38rem; margin-top: 1.25rem; font-size: 1.1875rem; }
+section { margin-top: 4rem; }
+.nota { max-width: 40rem; margin-top: .5rem; color: var(--tinta-fraca); }
+
+.pergunta { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 16rem; margin-top: .75rem; background: var(--papel); border-radius: 4px; }
+.pergunta > * { padding: 1.25rem; min-width: 0; }
+.pergunta > * + * { border-left: 2px dashed var(--linha); }
+.pergunta h3 + p { margin-top: .5rem; color: var(--tinta-fraca); }
+pre { overflow-x: auto; font: .9375rem/1.6 Consolas, Menlo, monospace; }
+table { width: 100%; border-collapse: collapse; }
+th { text-align: left; font-weight: 400; color: var(--tinta-fraca); }
+td { font-weight: 700; white-space: nowrap; }
+th:last-child, td:last-child { text-align: right; }
+
+.temas { margin-top: 1.25rem; border-top: 2px solid var(--tinta); }
+.temas div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .25rem 1.25rem; padding: 1rem 0; border-bottom: 1px solid var(--linha); }
+.temas dt { font-size: 1.1875rem; font-weight: 700; }
+.temas dt { grid-row: 1 / span 2; }
+.temas dd { grid-column: 2; }
+.temas dd + dd { margin-top: .25rem; color: var(--tinta-fraca); }
+.autoria { margin-bottom: 1.5rem; font-weight: 700; font-stretch: 110%; }
+
+.caminho { display: grid; grid-template-columns: 1fr 2rem 1fr 2rem 1fr; align-items: center; gap: .75rem; margin-top: 1.25rem; }
+.ponto { padding: 1.25rem; background: var(--tinta); color: var(--papel); border-radius: 4px; }
+.ponto p { margin-top: .25rem; }
+.destinos { display: grid; gap: .75rem; }
+.seta { font-size: 2rem; line-height: 1; text-align: center; }
+
+.modelo { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.25rem; }
+.modelo > div { padding: 1.25rem; background: var(--papel); border-radius: 4px; }
+.modelo table { margin-top: .5rem; }
+.modelo td { padding: .3rem 0; border-top: 1px solid var(--linha); }
+.modelo td:last-child { font-weight: 400; color: var(--tinta-fraca); }
+footer { margin-top: 4rem; color: var(--tinta-fraca); }
+
+@media (max-width: 56rem) {
+  .pergunta { grid-template-columns: minmax(0, 1fr); }
+  .pergunta > * + * { border-left: 0; border-top: 2px dashed var(--linha); }
+}
+@media (max-width: 40rem) {
+  .caminho, .modelo { grid-template-columns: minmax(0, 1fr); }
+  .seta { transform: rotate(90deg); }
+  .temas div { grid-template-columns: minmax(0, 1fr); }
+  .temas dt { grid-row: auto; }
+  .temas dd { grid-column: 1; }
+  pre { font-size: .8125rem; }
+}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <p class="autoria">Francisca Miguel, engenharia de dados em formação</p>
+    <h1>Estudos de Engenharia e Ciência de Dados</h1>
+    <p class="intro">Aprendo construindo: do banco de dados na nuvem até o painel que o gerente abre. Os exercícios usam uma loja inventada, o Crediário Dona Márcia, que <a href="../">também tem um site</a>.</p>
+  </header>
+
+  <main>
+    <section>
+      <h2>O caminho dos dados</h2>
+      <p class="nota">Uma compra gravada no banco chega ao site quando a página recarrega, e ao painel quando ele é atualizado.</p>
+      <div class="caminho">
+        <div class="ponto"><h3>Supabase</h3><p>Banco PostgreSQL na nuvem, com clientes e parcelas</p></div>
+        <span class="seta" aria-hidden="true">→</span>
+        <div class="ponto"><h3>API REST</h3><p>Entrega os dados em JSON, só para leitura</p></div>
+        <span class="seta" aria-hidden="true">→</span>
+        <div class="destinos">
+          <div class="ponto"><h3>Site</h3><p>Parcelas de cada cliente</p></div>
+          <div class="ponto"><h3>Power BI</h3><p>Média por cliente</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Como organizei as tabelas</h2>
+      <p class="nota">Um cliente pode ter várias parcelas, e o banco recusa parcela de um cliente que não existe.</p>
+      <div class="modelo">
+        <div><h3>clientes</h3><table><tr><td>id</td><td>chave primária</td></tr><tr><td>nome</td><td>texto</td></tr><tr><td>cidade</td><td>texto</td></tr><tr><td>limite</td><td>número</td></tr></table></div>
+        <div><h3>parcelas</h3><table><tr><td>id</td><td>chave primária</td></tr><tr><td>cliente_id</td><td>liga com clientes.id</td></tr><tr><td>numero</td><td>número</td></tr><tr><td>valor</td><td>número</td></tr><tr><td>status</td><td>paga, aberta ou atrasada</td></tr></table></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Perguntas que respondi com SQL</h2>
+      <p class="nota">Cada uma chegou como um pedido de trabalho simulado. Os resultados são do dia do exercício.</p>
+
+      <article class="pergunta">
+        <div><h3>Quem está devendo, e quanto?</h3><p>Pedido da equipe de cobrança</p></div>
+        <pre tabindex="0" aria-label="Consulta SQL">SELECT c.nome, SUM(p.valor) AS total
+FROM clientes c
+JOIN parcelas p ON p.cliente_id = c.id
+WHERE p.status = 'atrasada'
+GROUP BY c.nome
+ORDER BY total DESC;</pre>
+        <div><table><tr><th scope="col">Cliente</th><th scope="col">Atraso</th></tr><tr><td>Diego Rocha</td><td>R$ 100</td></tr><tr><td>Bruno Lima</td><td>R$ 80</td></tr></table></div>
+      </article>
+
+      <article class="pergunta">
+        <div><h3>Quem tem parcela média acima de R$ 100?</h3><p>Pedido do gerente comercial</p></div>
+        <pre tabindex="0" aria-label="Consulta SQL">SELECT c.nome, AVG(p.valor) AS media
+FROM clientes c
+JOIN parcelas p ON p.cliente_id = c.id
+GROUP BY c.nome
+HAVING AVG(p.valor) > 100
+ORDER BY media DESC;</pre>
+        <div><table><tr><th scope="col">Cliente</th><th scope="col">Média</th></tr><tr><td>Elisa Melo</td><td>R$ 200</td></tr><tr><td>Carla Dias</td><td>R$ 150</td></tr></table></div>
+      </article>
+
+      <article class="pergunta">
+        <div><h3>Quem se cadastrou, mas ainda não comprou?</h3><p>Pedido do gerente comercial</p></div>
+        <pre tabindex="0" aria-label="Consulta SQL">SELECT c.nome, c.cidade
+FROM clientes c
+LEFT JOIN parcelas p ON p.cliente_id = c.id
+WHERE p.id IS NULL;</pre>
+        <div><table><tr><th scope="col">Cliente</th><th scope="col">Cidade</th></tr><tr><td>Fábio Nunes</td><td>Campinas</td></tr></table></div>
+      </article>
+    </section>
+
+    <section>
+      <h2>Erros que encontrei e resolvi</h2>
+      <dl class="temas">
+        <div><dt>O total deu 540, e o certo era 180</dt><dd>Os dados estavam triplicados, porque o comando de cadastro rodou três vezes.</dd><dd>Apaguei as repetições. No banco novo, a chave primária impede que aconteça de novo.</dd></div>
+        <div><dt>O filtro não achava o texto</dt><dd>Havia uma diferença de acento entre o dado gravado e a consulta.</dd><dd>Acertei a escrita, e a consulta funcionou.</dd></div>
+        <div><dt>O Power BI ligou as colunas erradas</dt><dd>Ele juntou o id do cliente com o id da parcela.</dd><dd>Refiz a ligação usando o cliente_id.</dd></div>
+        <div><dt>O id chegou sem tipo definido</dt><dd>Faltava a etapa que avisa o Power BI que a coluna é um número.</dd><dd>Recoloquei a etapa no Power Query antes de carregar os dados.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>O que já estudei</h2>
+      <dl class="temas">
+        <div><dt>Análise de requisitos</dt><dd>Três casos práticos: um crediário, uma academia e uma biblioteca.</dd><dd>Perguntas ao cliente, regras de negócio, requisitos, histórias de usuário e critérios de aceite.</dd></div>
+        <div><dt>SQL</dt><dd>Consultas, filtros, somas, médias, agrupamentos e ligação entre tabelas.</dd><dd>SELECT, WHERE, LIKE, COUNT, SUM, AVG, GROUP BY, HAVING, ORDER BY, JOIN, LEFT JOIN, INSERT e DELETE.</dd></div>
+        <div><dt>Python</dt><dd>Primeiro contato, com um script que lê os dados exportados do banco e gera um relatório no Excel.</dd><dd>Aprendi a ler o código e a completar partes dele.</dd></div>
+        <div><dt>Power BI</dt><dd>Relacionamento entre tabelas, gráfico de médias com linha de referência e dados lidos da nuvem.</dd><dd>Também usei o Power Query para trocar a planilha pelo banco.</dd></div>
+        <div><dt>Banco na nuvem</dt><dd>Criação de tabelas em PostgreSQL no Supabase, com chave primária e chave estrangeira.</dd><dd>Quem visita o site pode ler os dados, mas não pode alterar.</dd></div>
+        <div><dt>Publicação</dt><dd>Código no GitHub e site no ar pelo GitHub Pages.</dd><dd>As páginas foram feitas com ajuda de inteligência artificial.</dd></div>
+      </dl>
+    </section>
+
+    <section>
+      <h2>Meu plano de estudos</h2>
+      <dl class="temas">
+        <div><dt>1. SQL</dt><dd>Concluído</dd></div>
+        <div><dt>2. Python e Pandas</dt><dd>A seguir: limpar uma planilha bagunçada</dd></div>
+        <div><dt>3. Power BI</dt><dd>Em andamento: terminar o painel do gerente</dd></div>
+        <div><dt>4. Pipelines e ETL</dt><dd>Depois: automatizar o caminho dos dados</dd></div>
+      </dl>
+    </section>
+  </main>
+
+  <footer><p>Todos os clientes e valores são fictícios. <a href="https://github.com/miguelfrancisca/site-crediario">Ver o código no GitHub</a></p></footer>
+</div>
+</body>
+</html>
