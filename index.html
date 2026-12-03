@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crediário Dona Márcia</title>
+<meta name="description" content="Clientes e parcelas do crediário da Dona Márcia. Projeto de estudo com dados fictícios.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2317306b'/%3E%3Cpath d='M8 10h16M8 16h16M8 22h9' stroke='white' stroke-width='3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
+<style>
+:root {
+  --mesa: #d5e5dc;
+  --papel: #fbfdfb;
+  --tinta: #17306b;
+  --tinta-fraca: #42557a;
+  --linha: #9db3c9;
+  --vermelho: #b3202c;
+  --verde: #17643f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--mesa); color: var(--tinta); font: 400 1rem/1.5 Archivo, Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.pagina { max-width: 64rem; margin: 0 auto; padding: 1.5rem 1.25rem 3rem; }
+h1, h2, p, ul { margin: 0; }
+.loja { font-weight: 700; font-stretch: 115%; }
+
+.resumo { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.5rem 3rem; margin: 2.5rem 0; }
+h1 { font-size: clamp(2.5rem, 9vw, 4.75rem); line-height: 1; font-weight: 800; font-stretch: 80%; letter-spacing: -.02em; text-wrap: balance; }
+.outros { display: flex; gap: 2rem; }
+.outros strong { display: block; font-size: 1.5rem; line-height: 1.2; font-stretch: 85%; }
+
+.filtros { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 1rem; }
+.filtros button, .filtros input { font: inherit; color: inherit; min-height: 2.75rem; border: 1px solid var(--tinta); border-radius: 4px; background: transparent; padding: 0 1rem; }
+.filtros button { cursor: pointer; }
+.filtros button:hover { background: var(--papel); }
+.filtros button[aria-pressed="true"] { background: var(--tinta); color: var(--papel); }
+.filtros input { flex: 1 1 12rem; min-width: 0; background: var(--papel); }
+.filtros input::placeholder { color: var(--tinta-fraca); opacity: 1; }
+:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 2px; }
+
+#lista { display: grid; gap: .75rem; }
+.carne { display: grid; grid-template-columns: 15rem minmax(0, 1fr); background: var(--papel); border-radius: 4px; }
+.titular { padding: 1.125rem 1.25rem; border-right: 2px dashed var(--linha); }
+.titular h2 { font-size: 1.25rem; line-height: 1.25; font-weight: 700; }
+.titular p { color: var(--tinta-fraca); }
+.folhas { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); }
+.folhas li { padding: 1.125rem 1.25rem; }
+.folhas strong { display: block; font-size: 1.5rem; line-height: 1.3; font-stretch: 85%; }
+.status { font-weight: 700; }
+.paga { color: var(--verde); }
+.atrasada { color: var(--vermelho); }
+.vazio { padding: 1.125rem 1.25rem; align-self: center; color: var(--tinta-fraca); }
+.aviso { background: var(--papel); border-radius: 4px; padding: 1.25rem; }
+footer { margin-top: 2rem; color: var(--tinta-fraca); }
+
+@media (max-width: 40rem) {
+  .carne { grid-template-columns: minmax(0, 1fr); }
+  .titular { border-right: 0; border-bottom: 2px dashed var(--linha); }
+  .folhas { grid-template-columns: 1fr 1fr; }
+  .filtros input { flex-basis: 100%; }
+}
+</style>
+</head>
+<body>
+<div class="pagina">
+  <header>
+    <p class="loja">Crediário Dona Márcia</p>
+    <div class="resumo">
+      <h1 id="atraso">Carregando…</h1>
+      <div class="outros">
+        <p><strong id="aberto">–</strong>em aberto</p>
+        <p><strong id="recebido">–</strong>já recebidos</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="filtros">
+      <button type="button" data-filtro="todos" aria-pressed="true">Todos</button>
+      <button type="button" data-filtro="atraso" aria-pressed="false">Com atraso</button>
+      <button type="button" data-filtro="sem-compras" aria-pressed="false">Sem compras</button>
+      <input type="search" id="busca" aria-label="Buscar por nome ou cidade" placeholder="Nome ou cidade">
+    </div>
+    <div id="lista" aria-live="polite"></div>
+  </main>
+
+  <footer><p>Projeto de estudo com dados fictícios. <span id="fonte"></span></p></footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+// Dados de exemplo: usados enquanto o config.js estiver vazio.
+const EXEMPLO = [
+  { nome: 'Ana Souza', cidade: 'Hortolândia', limite: 1000, parcelas: [{ numero: 1, valor: 100, status: 'paga' }, { numero: 2, valor: 100, status: 'aberta' }] },
+  { nome: 'Bruno Lima', cidade: 'Campinas', limite: 800, parcelas: [{ numero: 1, valor: 80, status: 'paga' }, { numero: 2, valor: 80, status: 'atrasada' }] },
+  { nome: 'Carla Dias', cidade: 'Hortolândia', limite: 1000, parcelas: [{ numero: 1, valor: 150, status: 'paga' }, { numero: 2, valor: 150, status: 'paga' }] },
+  { nome: 'Diego Rocha', cidade: 'Sumaré', limite: 500, parcelas: [{ numero: 1, valor: 50, status: 'atrasada' }, { numero: 2, valor: 50, status: 'atrasada' }] },
+  { nome: 'Elisa Melo', cidade: 'Campinas', limite: 1000, parcelas: [{ numero: 1, valor: 200, status: 'aberta' }] },
+  { nome: 'Fábio Nunes', cidade: 'Campinas', limite: 700, parcelas: [] }
+];
+const ROTULO = { paga: 'Paga', aberta: 'Em aberto', atrasada: 'Atrasada' };
+
+const $ = id => document.getElementById(id);
+const reais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: v % 1 ? 2 : 0 });
+const semAcento = t => t.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const el = (tag, classe, texto) => {
+  const e = document.createElement(tag);
+  if (classe) e.className = classe;
+  if (texto !== undefined) e.textContent = texto;
+  return e;
+};
+
+let clientes = [];
+let filtro = 'todos';
+
+async function buscarClientes() {
+  const { url, chave } = window.SUPABASE || {};
+  if (!url || !chave) {
+    $('fonte').textContent = 'Mostrando dados de exemplo.';
+    return EXEMPLO;
+  }
+  const consulta = 'select=nome,cidade,limite,parcelas(numero,valor,status)&order=nome&parcelas.order=numero';
+  const resposta = await fetch(`${url}/rest/v1/clientes?${consulta}`, {
+    headers: { apikey: chave, Authorization: `Bearer ${chave}` }
+  });
+  if (!resposta.ok) throw new Error(`Supabase respondeu ${resposta.status}`);
+  $('fonte').textContent = 'Dados lidos do Supabase.';
+  return resposta.json();
+}
+
+function mostrarResumo() {
+  const total = status => clientes.flatMap(c => c.parcelas)
+    .filter(p => p.status === status).reduce((soma, p) => soma + p.valor, 0);
+  $('atraso').textContent = `${reais(total('atrasada'))} em atraso`;
+  $('aberto').textContent = reais(total('aberta'));
+  $('recebido').textContent = reais(total('paga'));
+}
+
+function montarCliente(c) {
+  const carne = el('article', 'carne');
+  const titular = el('div', 'titular');
+  titular.append(el('h2', '', c.nome), el('p', '', c.cidade), el('p', '', `Limite de ${reais(c.limite)}`));
+  carne.append(titular);
+  if (!c.parcelas.length) {
+    carne.append(el('p', 'vazio', 'Ainda não comprou.'));
+    return carne;
+  }
+  const folhas = el('ul', 'folhas');
+  for (const p of c.parcelas) {
+    const folha = el('li');
+    folha.append(
+      el('span', '', `Parcela ${p.numero} de ${c.parcelas.length}`),
+      el('strong', '', reais(p.valor)),
+      el('span', `status ${p.status}`, ROTULO[p.status] || p.status)
+    );
+    folhas.append(folha);
+  }
+  carne.append(folhas);
+  return carne;
+}
+
+function mostrarLista() {
+  const busca = semAcento($('busca').value.trim());
+  const achados = clientes.filter(c =>
+    (filtro !== 'atraso' || c.parcelas.some(p => p.status === 'atrasada')) &&
+    (filtro !== 'sem-compras' || !c.parcelas.length) &&
+    semAcento(`${c.nome} ${c.cidade}`).includes(busca));
+  $('lista').replaceChildren(...(achados.length
+    ? achados.map(montarCliente)
+    : [el('p', 'aviso', 'Nenhum cliente encontrado.')]));
+}
+
+document.querySelectorAll('[data-filtro]').forEach(botao => botao.addEventListener('click', () => {
+  filtro = botao.dataset.filtro;
+  document.querySelectorAll('[data-filtro]').forEach(b => b.setAttribute('aria-pressed', b === botao));
+  mostrarLista();
+}));
+$('busca').addEventListener('input', mostrarLista);
+
+buscarClientes().then(dados => {
+  clientes = dados;
+  mostrarResumo();
+  mostrarLista();
+}).catch(erro => {
+  console.error(erro);
+  $('atraso').textContent = 'Sem conexão com o banco';
+  $('lista').replaceChildren(el('p', 'aviso', 'Não foi possível ler os clientes. Confira o endereço e a chave no config.js.'));
+});
+</script>
+</body>
+</html>
