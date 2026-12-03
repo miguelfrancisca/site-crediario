@@ -1,0 +1,49 @@
+# Crediário Dona Márcia
+
+Site que mostra os clientes e as parcelas de um crediário, com os dados lidos de um banco PostgreSQL na nuvem (Supabase).
+
+**Site no ar:** https://miguelfrancisca.github.io/site-crediario/
+
+Projeto de estudo. Todos os clientes e valores são fictícios.
+
+## O que o site faz
+
+- Mostra o total em atraso, em aberto e já recebido.
+- Lista cada cliente com cidade, limite e parcelas.
+- Filtra os clientes com atraso ou sem compras.
+- Busca por nome ou cidade, com ou sem acento.
+- Funciona no computador e no celular.
+
+## O que foi feito
+
+1. **Banco de dados:** criação das tabelas `clientes` e `parcelas` no Supabase, ligadas por chave estrangeira, e cadastro dos dados de exemplo.
+2. **Site:** página em HTML, CSS e JavaScript, sem frameworks.
+3. **Publicação:** código no GitHub e site no ar pelo GitHub Pages.
+4. **Ligação com o banco:** o site passou a ler os dados direto do Supabase. Uma compra nova cadastrada no banco aparece ao recarregar a página.
+5. **Segurança:** o visitante pode ler os dados, mas não pode alterar. A gravação como visitante foi testada, e o banco recusou.
+
+## Como funciona
+
+```
+Supabase (PostgreSQL) → API REST → site no GitHub Pages
+```
+
+| Arquivo | Conteúdo |
+|---|---|
+| `index.html` | A página: estrutura, visual e código |
+| `config.js` | Endereço do banco e chave pública |
+| `banco.sql` | Tabelas, permissões e dados iniciais |
+
+A chave em `config.js` é a pública, feita para ficar visível no site. O que ela permite é controlado pelas regras de acesso do banco (Row Level Security).
+
+## Como usar em outro projeto
+
+1. Crie um projeto no [Supabase](https://supabase.com) e rode o `banco.sql` no SQL Editor.
+2. Coloque o endereço do projeto e a chave pública (`sb_publishable_...`) no `config.js`.
+3. Abra o `index.html` no navegador.
+
+Com o endereço e a chave vazios no `config.js`, o site mostra dados de exemplo.
+
+## Próximo passo
+
+Ligar o Power BI ao Supabase para montar um painel com os mesmos dados.
