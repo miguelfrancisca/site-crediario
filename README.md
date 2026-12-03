@@ -1,10 +1,10 @@
-# Crediário Dona Márcia
+# Estudo de Engenharia e Ciência de Dados
 
-Site que mostra os clientes e as parcelas de um crediário, com os dados lidos de um banco PostgreSQL na nuvem (Supabase).
+**Projeto: Crediário Dona Márcia.** Site que mostra os clientes e as parcelas de um crediário, com os dados lidos de um banco PostgreSQL na nuvem (Supabase).
 
 **Site no ar:** https://miguelfrancisca.github.io/site-crediario/
 
-Projeto de estudo. Todos os clientes e valores são fictícios.
+Todos os clientes e valores são fictícios.
 
 ## O que o site faz
 
