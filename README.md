@@ -21,11 +21,13 @@ Projeto de estudo. Todos os clientes e valores são fictícios.
 3. **Publicação:** código no GitHub e site no ar pelo GitHub Pages.
 4. **Ligação com o banco:** o site passou a ler os dados direto do Supabase. Uma compra nova cadastrada no banco aparece ao recarregar a página.
 5. **Segurança:** o visitante pode ler os dados, mas não pode alterar. A gravação como visitante foi testada, e o banco recusou.
+6. **Power BI:** um painel passou a ler as mesmas tabelas do Supabase, com a média das parcelas por cliente. O arquivo do painel não está neste repositório.
 
 ## Como funciona
 
 ```
 Supabase (PostgreSQL) → API REST → site no GitHub Pages
+                                 → painel no Power BI
 ```
 
 | Arquivo | Conteúdo |
@@ -46,4 +48,4 @@ Com o endereço e a chave vazios no `config.js`, o site mostra dados de exemplo.
 
 ## Próximo passo
 
-Ligar o Power BI ao Supabase para montar um painel com os mesmos dados.
+Terminar o painel do Power BI, com os cartões de resumo e o filtro por cidade.
