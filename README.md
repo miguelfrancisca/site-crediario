@@ -24,18 +24,21 @@ Todos os clientes e valores são fictícios.
 4. **Ligação com o banco:** o site passou a ler os dados direto do Supabase. Uma compra nova cadastrada no banco aparece ao recarregar a página.
 5. **Segurança:** o visitante pode ler os dados, mas não pode alterar. A gravação como visitante foi testada, e o banco recusou.
 6. **Power BI:** um painel passou a ler as mesmas tabelas do Supabase, com dois gráficos (média por cliente e por cidade) e quatro cartões: média das parcelas, clientes cadastrados, aumento de limite e sem compras. Os dois últimos usam medidas em DAX, que estão na [página dos estudos](https://miguelfrancisca.github.io/site-crediario/estudos/). O arquivo do painel não está neste repositório.
+7. **Python:** limpeza de uma planilha com Pandas (linhas repetidas, espaços, maiúsculas e valores em texto) e gravação em um banco SQLite.
+8. **Painel na web:** a página dos estudos lê o Supabase e mostra os mesmos números do Power BI, com filtro por cidade.
 
 ## Como funciona
 
 ```
 Supabase (PostgreSQL) → API REST → site no GitHub Pages
                                  → painel no Power BI
+                                 → painel na página dos estudos
 ```
 
 | Arquivo | Conteúdo |
 |---|---|
 | `index.html` | A página: estrutura, visual e código |
-| `estudos/index.html` | A página com tudo o que já estudei |
+| `estudos/index.html` | A página dos estudos, com o painel ligado ao banco |
 | `config.js` | Endereço do banco e chave pública |
 | `banco.sql` | Tabelas, permissões e dados iniciais |
 
@@ -51,4 +54,4 @@ Com o endereço e a chave vazios no `config.js`, o site mostra dados de exemplo.
 
 ## Próximo passo
 
-Estudar Python e Pandas, começando por limpar uma planilha bagunçada.
+Continuar em Python e Pandas, e depois automatizar o caminho dos dados.

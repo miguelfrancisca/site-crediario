@@ -3,214 +3,417 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Estudos de Engenharia e Ciência de Dados</title>
-<meta name="description" content="O que estou aprendendo de SQL, Python, Power BI e banco de dados na nuvem, com exercícios práticos.">
+<title>Francisca Miguel | Engenharia de dados</title>
+<meta name="description" content="Projeto de engenharia de dados com PostgreSQL, SQL, Python e Power BI, do banco na nuvem ao painel.">
+<meta property="og:title" content="Francisca Miguel | Engenharia de dados">
+<meta property="og:description" content="Um projeto completo, do banco na nuvem ao painel, com PostgreSQL, SQL, Python e Power BI.">
+<meta name="theme-color" content="#122656">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='4' fill='%2317306b'/%3E%3Cpath d='M9 23V15M16 23V9M23 23v-5' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@75..125,400..800&display=swap">
 <style>
-:root {
-  --mesa: #d5e5dc;
-  --papel: #fbfdfb;
-  --tinta: #17306b;
-  --tinta-fraca: #42557a;
-  --linha: #9db3c9;
-  --vermelho: #b3202c;
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--mesa); color: var(--tinta); font: 400 1.0625rem/1.55 Archivo, Arial, sans-serif; font-variant-numeric: tabular-nums; }
-.pagina { max-width: 64rem; margin: 0 auto; padding: 3rem 1.25rem; }
-h1, h2, h3, p, ul, dl, dd, pre { margin: 0; }
-h1 { max-width: 14em; font-size: clamp(2.375rem, 7.5vw, 4.25rem); line-height: 1; font-weight: 800; font-stretch: 80%; letter-spacing: -.02em; text-wrap: balance; }
-h2 { font-size: 1.75rem; line-height: 1.2; font-weight: 800; font-stretch: 85%; text-wrap: balance; }
-h3 { font-size: 1.25rem; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+/* VOICE trabalho
+   IDEA o mapa do caminho dos dados, com números lidos do banco na hora
+   PICTURE o fluxo completo: origens, transformação e destinos
+   COLOUR azul-tinta, verde-papel, vermelho só para a regra e os erros
+   TYPE Archivo estreita nos títulos, Archivo no texto
+   LAYOUT título em cima e mapa na largura toda; no celular o mapa desce */
+:root { color-scheme: light; --noite: #122656; --tinta: #17306b; --fraca: #4a5c80; --verde: #d5e5dc; --papel: #fff; --linha: #c3d0dd; --claro: #a9bde0; --vermelho: #b3202c; --mono: Consolas, Menlo, "Liberation Mono", monospace; }
+* { box-sizing: border-box; min-width: 0; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: var(--papel); color: var(--tinta); font: 400 1.0625rem/1.55 Archivo, Arial, sans-serif; overflow-x: clip; }
+h1, h2, h3, p, ul, ol, dl, dd, pre { margin: 0; padding: 0; }
+h1, h2 { font-weight: 750; font-stretch: 82%; line-height: 1.06; letter-spacing: -.015em; text-wrap: balance; }
+h1 { font-size: clamp(2.25rem, 5.4vw, 3.5rem); }
+h2 { font-size: clamp(1.75rem, 3.6vw, 2.375rem); }
+h3 { font-size: 1.1875rem; line-height: 1.3; font-weight: 700; text-wrap: balance; }
+p, dd { text-wrap: pretty; }
 a { color: inherit; text-underline-offset: .2em; }
-a:hover { text-decoration-thickness: 2px; }
-:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 2px; }
-.intro { max-width: 38rem; margin-top: 1.25rem; font-size: 1.1875rem; }
-section { margin-top: 4rem; }
-.nota { max-width: 40rem; margin-top: .5rem; color: var(--tinta-fraca); }
+:focus-visible { outline: 3px solid var(--vermelho); outline-offset: 3px; }
+.faixa { padding: clamp(3rem, 6vw, 5rem) max(5vw, 1rem); }
+.faixa > * { max-width: 75rem; margin-inline: auto; }
+.verde { background: var(--verde); }
+.nota { max-width: 42rem; margin-top: .625rem; color: var(--fraca); }
 
-.pergunta { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 16rem; margin-top: .75rem; background: var(--papel); border-radius: 4px; }
-.pergunta > * { padding: 1.25rem; min-width: 0; }
-.pergunta > * + * { border-left: 2px dashed var(--linha); }
-.pergunta h3 + p { margin-top: .5rem; color: var(--tinta-fraca); }
-pre { overflow-x: auto; font: .9375rem/1.6 Consolas, Menlo, monospace; }
-table { width: 100%; border-collapse: collapse; }
-th { text-align: left; font-weight: 400; color: var(--tinta-fraca); }
-td { font-weight: 700; white-space: nowrap; }
-th:last-child, td:last-child { text-align: right; }
+/* abertura */
+.topo { padding-block: 1.25rem clamp(2.5rem, 5vw, 4rem); background: var(--noite); color: #fff; }
+.topo :focus-visible, pre:focus-visible { outline-color: #fff; }
+pre:focus-visible { outline-color: var(--vermelho); }
+nav { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .25rem 2rem; }
+nav strong { font-size: 1.125rem; }
+nav div { display: flex; flex-wrap: wrap; gap: 0 1.5rem; }
+nav a { padding: .5rem 0; text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.titulo { display: grid; grid-template-columns: 7fr 5fr; gap: 1.25rem 3rem; align-items: end; margin-top: clamp(2rem, 4.5vw, 3.5rem); }
+.intro { max-width: 42rem; color: #dbe5f7; }
+.fluxo { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 clamp(3rem, 9vw, 8rem); margin-top: clamp(2rem, 4vw, 3rem); }
+.fluxo > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.fluxo > svg path { fill: none; stroke: #6f8cc4; stroke-width: 2; }
+.fluxo > svg circle { fill: #fff; }
+.coluna { display: flex; flex-direction: column; justify-content: space-around; gap: 1rem; }
+.no { display: grid; grid-template-columns: 2.5rem minmax(0, 1fr); gap: 0 .875rem; align-items: center; padding: .875rem 1rem; background: #fff; color: var(--tinta); border-radius: 6px; line-height: 1.35; }
+.no svg { grid-row: 1 / span 2; width: 2.5rem; height: 2.5rem; fill: none; stroke: currentColor; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.no .cheio { fill: var(--verde); }
+.no b { align-self: end; }
+.no span { align-self: start; color: var(--fraca); font-size: .9375rem; }
 
-.temas { margin-top: 1.25rem; border-top: 2px solid var(--tinta); }
-.temas div { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: .25rem 1.25rem; padding: 1rem 0; border-bottom: 1px solid var(--linha); }
-.temas dt { font-size: 1.1875rem; font-weight: 700; }
-.temas dt { grid-row: 1 / span 2; }
-.temas dd { grid-column: 2; }
-.temas dd + dd { margin-top: .25rem; color: var(--tinta-fraca); }
-.autoria { margin-bottom: 1.5rem; font-weight: 700; font-stretch: 110%; }
+/* painel */
+.painel { margin-top: 2rem; border: 1px solid var(--linha); border-radius: 8px; overflow: hidden; }
+.cartoes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--linha); border-bottom: 1px solid var(--linha); }
+.cartoes div { padding: 1.125rem 1.25rem; background: #fff; }
+.cartoes dt { color: var(--fraca); font-size: .9375rem; line-height: 1.3; }
+.cartoes dd { font-size: clamp(1.625rem, 3.4vw, 2.25rem); line-height: 1.3; font-weight: 750; font-stretch: 85%; white-space: nowrap; }
+.graficos { display: grid; grid-template-columns: 7fr 5fr; }
+.graficos > div { padding: 1.5rem 1.25rem 1.25rem; }
+.graficos > div + div { border-left: 1px solid var(--linha); }
+.barras { margin-top: 1rem; }
+.linha { display: grid; grid-template-columns: 7rem minmax(0, 1fr) 4.25rem; gap: .75rem; align-items: center; width: 100%; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-size: .9375rem; text-align: left; }
+.linha > b { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.trilho { position: relative; height: 2.375rem; }
+.trilho i { position: absolute; left: 0; top: .5rem; bottom: .5rem; border-radius: 0 4px 4px 0; background: var(--claro); transition: width .35s; }
+.passa i, .linha[aria-pressed=true] i { background: var(--tinta); }
+.cliente .trilho::after { content: ""; position: absolute; left: var(--r); top: 0; bottom: 0; border-left: 2px dashed var(--vermelho); }
+.passa .trilho::after { border-color: #ff9d97; }
+.rotulo .trilho { height: 1.5rem; }
+.rotulo .trilho span { position: absolute; left: var(--r); transform: translateX(-50%); color: var(--vermelho); font-weight: 600; white-space: nowrap; }
+button.linha { min-height: 2.75rem; border-radius: 4px; cursor: pointer; }
+button.linha:hover { background: #eef4f0; }
+.todas { margin-top: .75rem; padding: .625rem 1rem; min-height: 2.75rem; border: 1px solid var(--tinta); border-radius: 4px; background: #fff; color: inherit; font: 600 .9375rem Archivo, Arial, sans-serif; cursor: pointer; }
+.todas:hover { background: var(--verde); }
+.todas:disabled { border-color: var(--linha); background: #fff; color: var(--fraca); cursor: default; }
+.fonte { padding: .75rem 1.25rem; border-top: 1px solid var(--linha); color: var(--fraca); font-size: .9375rem; }
 
-.caminho { display: grid; grid-template-columns: 1fr 2rem 1fr 2rem 1fr; align-items: center; gap: .75rem; margin-top: 1.25rem; }
-.ponto { padding: 1.25rem; background: var(--tinta); color: var(--papel); border-radius: 4px; }
-.ponto p { margin-top: .25rem; }
-.destinos { display: grid; gap: .75rem; }
-.seta { font-size: 2rem; line-height: 1; text-align: center; }
+/* código e tabelas */
+pre { overflow-x: auto; padding: 1.125rem 1.25rem; background: var(--noite); color: #e6edfa; border-radius: 6px; font: .9375rem/1.6 var(--mono); }
+pre b { color: #a8dcc0; font-weight: 400; }
+pre i { color: #ffc2bd; font-style: normal; }
+.dupla { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; margin-top: 2rem; }
+.dupla h3 + p { margin: .25rem 0 .875rem; color: var(--fraca); }
+table { width: 100%; border-collapse: collapse; font-size: .9375rem; font-variant-numeric: tabular-nums; }
+th { text-align: left; font-weight: 400; color: var(--fraca); }
+th, td { padding: .4375rem .5rem .4375rem 0; border-bottom: 1px solid var(--linha); }
+th:last-child, td:last-child { padding-right: 0; text-align: right; }
+.planilhas { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; margin-top: 2rem; }
+.folha { padding: 1.25rem; background: #fff; border-radius: 6px; }
+.folha table { margin-top: .625rem; }
+.folha td { white-space: pre; }
+mark { padding: .1em .25em; border-radius: 3px; background: #f8d9d8; color: #8c1520; }
+.verde .nota { color: #3b4d70; }
 
-.modelo { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; margin-top: 1.25rem; }
-.modelo > div { padding: 1.25rem; background: var(--papel); border-radius: 4px; }
-.modelo table { margin-top: .5rem; }
-.modelo td { padding: .3rem 0; border-top: 1px solid var(--linha); }
-.modelo td:last-child { font-weight: 400; color: var(--tinta-fraca); }
-footer { margin-top: 4rem; color: var(--tinta-fraca); }
+/* consultas e listas */
+.consultas { margin-top: 2rem; }
+.consulta { display: grid; grid-template-columns: 15rem minmax(0, 1fr) 15rem; gap: 1.5rem 2rem; align-items: start; padding: 1.75rem 0; border-top: 1px solid var(--linha); }
+.consulta p { margin-top: .375rem; color: var(--fraca); }
+.lista { display: grid; grid-template-columns: 1fr 1fr; gap: 0 3rem; margin-top: 2rem; }
+.lista div { padding: 1.125rem 0; border-top: 1px solid var(--linha); }
+.verde .lista div { border-color: #9fb8ab; }
+.lista dt { font-size: 1.125rem; font-weight: 700; line-height: 1.35; }
+.lista dd { margin-top: .25rem; }
+.plano { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; margin-top: 2rem; list-style: none; }
+.plano li::before { content: ""; display: block; height: 8px; margin-bottom: 1rem; background: #fff; }
+.plano .feito::before { background: var(--tinta); }
+.plano .agora::before { background: linear-gradient(90deg, var(--tinta) 45%, #fff 45%); }
+.espaco { margin-top: 4rem; }
+footer.topo { padding-block: 3rem; }
+footer .titulo { margin-top: 0; align-items: start; }
+footer ul { display: grid; gap: .75rem; list-style: none; }
+footer p { margin-top: .75rem; color: #dbe5f7; }
 
-@media (max-width: 56rem) {
-  .pergunta { grid-template-columns: minmax(0, 1fr); }
-  .pergunta > * + * { border-left: 0; border-top: 2px dashed var(--linha); }
+@media (max-width: 60rem) {
+  .consulta { grid-template-columns: minmax(0, 1fr) 14rem; }
+  .consulta > div:first-child { grid-column: 1 / -1; }
 }
-@media (max-width: 40rem) {
-  .caminho, .modelo { grid-template-columns: minmax(0, 1fr); }
-  .seta { transform: rotate(90deg); }
-  .temas div { grid-template-columns: minmax(0, 1fr); }
-  .temas dt { grid-row: auto; }
-  .temas dd { grid-column: 1; }
-  pre { font-size: .8125rem; }
+@media (max-width: 48rem) {
+  .titulo, .graficos, .dupla, .planilhas { grid-template-columns: minmax(0, 1fr); }
+  .graficos > div + div { border-left: 0; border-top: 1px solid var(--linha); }
+  .cartoes, .plano { grid-template-columns: 1fr 1fr; }
+  .fluxo { grid-template-columns: minmax(0, 1fr); gap: 2.75rem; }
+  .coluna { flex-direction: row; gap: .625rem; }
+  .no { flex: 1; grid-template-columns: minmax(0, 1fr); gap: .25rem; align-content: start; padding: .75rem; }
+  .no svg { grid-row: auto; width: 2rem; height: 2rem; }
+  .coluna:last-of-type .no span { display: none; }
 }
+@media (max-width: 36rem) {
+  .consulta, .lista { grid-template-columns: minmax(0, 1fr); }
+  .linha { grid-template-columns: 5.75rem minmax(0, 1fr) 3.75rem; gap: .5rem; }
+  nav div { gap: 0 1rem; font-size: 1rem; }
+  pre { padding: 1rem; font-size: .8125rem; }
+  .folha { padding: 1rem; }
+  .folha table { font-size: .875rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .trilho i { transition: none; } }
 </style>
 </head>
 <body>
-<div class="pagina">
-  <header>
-    <p class="autoria">Francisca Miguel, engenharia de dados em formação</p>
-    <h1>Estudos de Engenharia e Ciência de Dados</h1>
-    <p class="intro">Aprendo construindo: do banco de dados na nuvem até o painel que o gerente abre. Os exercícios usam uma loja inventada, o Crediário Dona Márcia, que <a href="../">também tem um site</a>.</p>
-  </header>
+<header class="faixa topo">
+  <nav aria-label="Seções">
+    <strong>Francisca Miguel</strong>
+    <div><a href="#painel">Painel</a><a href="#python">Python</a><a href="#sql">SQL</a><a href="#plano">Estudos</a><a href="https://github.com/miguelfrancisca/site-crediario">GitHub</a></div>
+  </nav>
+  <div class="titulo">
+    <h1>Engenharia de dados, do banco ao painel</h1>
+    <p class="intro">Estou em formação e aprendo construindo. Este projeto leva os dados de uma loja fictícia, o Crediário Dona Márcia, até o painel que o gerente abre.</p>
+  </div>
+  <div class="fluxo" id="fluxo">
+    <svg aria-hidden="true"></svg>
+    <div class="coluna">
+      <div class="no" id="n-banco"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cheio" d="M6 10v20c0 3 6 5 14 5s14-2 14-5V10"/><ellipse class="cheio" cx="20" cy="10" rx="14" ry="5"/><path d="M6 20c0 3 6 5 14 5s14-2 14-5"/></svg><b>Supabase</b><span id="contagem">7 clientes e 11 parcelas</span></div>
+      <div class="no" id="n-planilha"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="6" width="30" height="28" rx="2"/><path class="cheio" d="M5 8h30v7H5z"/><path d="M5 24h30M16 15v19M26 15v19"/></svg><b>Planilha</b><span>8 linhas com erros</span></div>
+    </div>
+    <div class="coluna">
+      <div class="no" id="n-api"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M15 7c-5 0-5 2-5 6s0 6-4 7c4 1 4 3 4 7s0 6 5 6M25 7c5 0 5 2 5 6s0 6 4 7c-4 1-4 3-4 7s0 6-5 6"/><path d="M16 20h.1M20 20h.1M24 20h.1" stroke-width="3.5"/></svg><b>API REST</b><span>Entrega em JSON, só leitura</span></div>
+      <div class="no" id="n-python"><svg viewBox="0 0 40 40" aria-hidden="true"><rect class="cheio" x="4" y="7" width="32" height="26" rx="3"/><path d="m11 15 5 5-5 5M20 26h8"/></svg><b>Python</b><span>Limpa com Pandas</span></div>
+    </div>
+    <div class="coluna">
+      <div class="no" id="n-site"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="7" width="32" height="26" rx="3"/><path class="cheio" d="M4 15V10a3 3 0 0 1 3-3h26a3 3 0 0 1 3 3v5z"/><path d="M10 22h20M10 27h12"/></svg><b>Site</b><span>Parcelas por cliente</span></div>
+      <div class="no" id="n-bi"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cheio" d="M7 22h6v11H7zM17 14h6v19h-6zM27 7h6v26h-6z"/></svg><b>Power BI</b><span>Painel do gerente</span></div>
+      <div class="no" id="n-sqlite"><svg viewBox="0 0 40 40" aria-hidden="true"><path class="cheio" d="M6 10v20c0 3 6 5 14 5s14-2 14-5V10"/><ellipse class="cheio" cx="20" cy="10" rx="14" ry="5"/></svg><b>SQLite</b><span>Cópia para estudo</span></div>
+    </div>
+  </div>
+</header>
 
-  <main>
-    <section>
-      <h2>O caminho dos dados</h2>
-      <p class="nota">Uma compra gravada no banco chega ao site quando a página recarrega, e ao painel quando ele é atualizado.</p>
-      <div class="caminho">
-        <div class="ponto"><h3>Supabase</h3><p>Banco PostgreSQL na nuvem, com clientes e parcelas</p></div>
-        <span class="seta" aria-hidden="true">→</span>
-        <div class="ponto"><h3>API REST</h3><p>Entrega os dados em JSON, só para leitura</p></div>
-        <span class="seta" aria-hidden="true">→</span>
-        <div class="destinos">
-          <div class="ponto"><h3>Site</h3><p>Parcelas de cada cliente</p></div>
-          <div class="ponto"><h3>Power BI</h3><p>Resumo para o gerente</p></div>
-        </div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Como organizei as tabelas</h2>
-      <p class="nota">Um cliente pode ter várias parcelas, e o banco recusa parcela de um cliente que não existe.</p>
-      <div class="modelo">
-        <div><h3>clientes</h3><table><tr><td>id</td><td>chave primária</td></tr><tr><td>nome</td><td>texto</td></tr><tr><td>cidade</td><td>texto</td></tr><tr><td>limite</td><td>número</td></tr></table></div>
-        <div><h3>parcelas</h3><table><tr><td>id</td><td>chave primária</td></tr><tr><td>cliente_id</td><td>liga com clientes.id</td></tr><tr><td>numero</td><td>número</td></tr><tr><td>valor</td><td>número</td></tr><tr><td>status</td><td>paga, aberta ou atrasada</td></tr></table></div>
-      </div>
-    </section>
-
-    <section>
-      <h2>Perguntas que respondi com SQL</h2>
-      <p class="nota">Cada uma chegou como um pedido de trabalho simulado. Os resultados são do dia do exercício.</p>
-
-      <article class="pergunta">
-        <div><h3>Quem está devendo, e quanto?</h3><p>Pedido da equipe de cobrança</p></div>
-        <pre tabindex="0" aria-label="Consulta SQL">SELECT c.nome, SUM(p.valor) AS total
-FROM clientes c
-JOIN parcelas p ON p.cliente_id = c.id
-WHERE p.status = 'atrasada'
-GROUP BY c.nome
-ORDER BY total DESC;</pre>
-        <div><table><tr><th scope="col">Cliente</th><th scope="col">Atraso</th></tr><tr><td>Diego Rocha</td><td>R$ 100</td></tr><tr><td>Bruno Lima</td><td>R$ 80</td></tr></table></div>
-      </article>
-
-      <article class="pergunta">
-        <div><h3>Quem tem parcela média acima de R$ 100?</h3><p>Pedido do gerente comercial</p></div>
-        <pre tabindex="0" aria-label="Consulta SQL">SELECT c.nome, AVG(p.valor) AS media
-FROM clientes c
-JOIN parcelas p ON p.cliente_id = c.id
-GROUP BY c.nome
-HAVING AVG(p.valor) > 100
-ORDER BY media DESC;</pre>
-        <div><table><tr><th scope="col">Cliente</th><th scope="col">Média</th></tr><tr><td>Elisa Melo</td><td>R$ 200</td></tr><tr><td>Carla Dias</td><td>R$ 150</td></tr></table></div>
-      </article>
-
-      <article class="pergunta">
-        <div><h3>Quem se cadastrou, mas ainda não comprou?</h3><p>Pedido do gerente comercial</p></div>
-        <pre tabindex="0" aria-label="Consulta SQL">SELECT c.nome, c.cidade
-FROM clientes c
-LEFT JOIN parcelas p ON p.cliente_id = c.id
-WHERE p.id IS NULL;</pre>
-        <div><table><tr><th scope="col">Cliente</th><th scope="col">Cidade</th></tr><tr><td>Fábio Nunes</td><td>Campinas</td></tr></table></div>
-      </article>
-    </section>
-
-    <section>
-      <h2>O painel que montei no Power BI</h2>
-      <p class="nota">São dois gráficos, com a média por cliente e por cidade, e quatro cartões. Cadastrei uma cliente e uma compra no banco, atualizei o painel, e os números mudaram. Os valores são de 3 de dezembro de 2026.</p>
-
-      <article class="pergunta">
-        <div><h3>Como está o crediário?</h3><p>Os quatro cartões do painel</p></div>
-        <div><table><tr><th scope="col">Cartão</th><th scope="col">Valor</th></tr><tr><td>Média das parcelas</td><td>R$ 106,36</td></tr><tr><td>Clientes cadastrados</td><td>7</td></tr></table></div>
-        <div><table><tr><th scope="col">Cartão</th><th scope="col">Valor</th></tr><tr><td>Aumento de limite</td><td>3</td></tr><tr><td>Sem compras</td><td>0</td></tr></table></div>
-      </article>
-
-      <article class="pergunta">
-        <div><h3>Quantos clientes ganham aumento de limite?</h3><p>Medida em DAX: conta quem tem média acima de R$ 100</p></div>
-        <pre tabindex="0" aria-label="Medida em DAX">Aumento de limite =
+<main>
+<section class="faixa" id="painel">
+  <div>
+    <h2 id="achado" aria-live="polite">3 clientes ganham aumento de limite</h2>
+    <p class="nota">Ganha aumento quem tem parcela média acima de R$ 100. Montei este painel no Power BI, e esta é a versão dele para a web.</p>
+  </div>
+  <div class="painel">
+    <dl class="cartoes" id="cartoes"></dl>
+    <div class="graficos">
+      <div><h3>Parcela média por cliente</h3><div class="barras" id="porCliente"></div></div>
+      <div><h3>Parcela média por cidade</h3><p class="nota">Clique em uma cidade para filtrar o painel.</p><div class="barras" id="porCidade"></div><button class="todas" id="todas" type="button">Mostrar todas</button></div>
+    </div>
+    <p class="fonte" id="fonte">Dados de 3 de dezembro de 2026.</p>
+  </div>
+  <div class="dupla">
+    <div><h3>Quem ganha aumento de limite</h3><p>Medida em DAX, a linguagem de cálculo do Power BI</p>
+<pre tabindex="0" aria-label="Medida em DAX">Aumento de limite =
 COUNTROWS(
   FILTER(
     clientes,
     CALCULATE(AVERAGE(parcelas[valor])) &gt; 100
   )
-)</pre>
-        <div><table><tr><th scope="col">Cliente</th><th scope="col">Média</th></tr><tr><td>Elisa Melo</td><td>R$ 200</td></tr><tr><td>Carla Dias</td><td>R$ 150</td></tr><tr><td>Fábio Nunes</td><td>R$ 120</td></tr></table></div>
-      </article>
-
-      <article class="pergunta">
-        <div><h3>Quantos ainda não compraram?</h3><p>Medida em DAX: total de clientes menos os que já compraram</p></div>
-        <pre tabindex="0" aria-label="Medida em DAX">Sem compras =
+)</pre></div>
+    <div><h3>Quem ainda não comprou</h3><p>Total de clientes menos os que já têm parcela</p>
+<pre tabindex="0" aria-label="Medida em DAX">Sem compras =
 COUNTROWS(clientes)
-  - DISTINCTCOUNT(parcelas[cliente_id])</pre>
-        <div><table><tr><th scope="col">Clientes</th><th scope="col">Sem compras</th></tr><tr><td>7</td><td>0</td></tr></table></div>
-      </article>
-    </section>
+  - DISTINCTCOUNT(parcelas[cliente_id])</pre></div>
+  </div>
+</section>
 
-    <section>
-      <h2>Erros que encontrei e resolvi</h2>
-      <dl class="temas">
-        <div><dt>O total deu 540, e o certo era 180</dt><dd>Os dados estavam triplicados, porque o comando de cadastro rodou três vezes.</dd><dd>Apaguei as repetições. No banco novo, a chave primária impede que aconteça de novo.</dd></div>
-        <div><dt>O filtro não achava o texto</dt><dd>Havia uma diferença de acento entre o dado gravado e a consulta.</dd><dd>Acertei a escrita, e a consulta funcionou.</dd></div>
-        <div><dt>O Power BI ligou as colunas erradas</dt><dd>Ele juntou o id do cliente com o id da parcela.</dd><dd>Refiz a ligação usando o cliente_id.</dd></div>
-        <div><dt>O id chegou sem tipo definido</dt><dd>Faltava a etapa que avisa o Power BI que a coluna é um número.</dd><dd>Recoloquei a etapa no Power Query antes de carregar os dados.</dd></div>
-      </dl>
-    </section>
+<section class="faixa verde" id="python">
+  <div>
+    <h2>Uma planilha com erros vira uma tabela confiável</h2>
+    <p class="nota">Exercício de ETL: o Python lê a planilha, o Pandas corrige e o resultado vai para o banco SQLite.</p>
+  </div>
+  <div class="planilhas">
+    <div class="folha"><h3>Antes: 8 linhas</h3><table><thead><tr><th scope="col">Nome</th><th scope="col">Cidade</th><th scope="col">Valor</th></tr></thead><tbody>
+      <tr><td>Helena Prado</td><td><mark>campinas</mark></td><td>R$ 120,00</td></tr>
+      <tr><td><mark>  </mark>Igor Castro</td><td>Campinas</td><td>R$ 80,00</td></tr>
+      <tr><td><mark>JULIANA ROSA</mark></td><td>Sumaré</td><td>R$ 150,00</td></tr>
+      <tr><td><mark>Helena Prado</mark></td><td><mark>campinas</mark></td><td>R$ 120,00</td></tr>
+      <tr><td>Kleber Dutra</td><td><mark>SUMARÉ</mark></td><td><mark>vazio</mark></td></tr>
+      <tr><td>Lívia Campos</td><td>Hortolândia<mark> </mark></td><td>R$ 90,00</td></tr>
+      <tr><td><mark>marcelo pires</mark></td><td><mark>hortolândia</mark></td><td>R$ 60,00</td></tr>
+      <tr><td><mark>Igor Castro</mark></td><td>Campinas</td><td>R$ 80,00</td></tr></tbody></table></div>
+    <div class="folha"><h3>Depois: 6 clientes</h3><table><thead><tr><th scope="col">Nome</th><th scope="col">Cidade</th><th scope="col">Valor</th></tr></thead><tbody>
+      <tr><td>Helena Prado</td><td>Campinas</td><td>120.0</td></tr>
+      <tr><td>Igor Castro</td><td>Campinas</td><td>80.0</td></tr>
+      <tr><td>Juliana Rosa</td><td>Sumaré</td><td>150.0</td></tr>
+      <tr><td>Kleber Dutra</td><td>Sumaré</td><td>vazio</td></tr>
+      <tr><td>Lívia Campos</td><td>Hortolândia</td><td>90.0</td></tr>
+      <tr><td>Marcelo Pires</td><td>Hortolândia</td><td>60.0</td></tr></tbody></table>
+      <p class="nota">O valor que faltava continua vazio, porque só a loja pode informar.</p></div>
+  </div>
+  <div class="dupla">
+<pre tabindex="0" aria-label="Código em Python, limpeza dos textos">tabela = pd.read_excel("planilha.xlsx")
 
-    <section>
-      <h2>O que já estudei</h2>
-      <dl class="temas">
-        <div><dt>Análise de requisitos</dt><dd>Três casos práticos: um crediário, uma academia e uma biblioteca.</dd><dd>Perguntas ao cliente, regras de negócio, requisitos, histórias de usuário e critérios de aceite.</dd></div>
-        <div><dt>SQL</dt><dd>Consultas, filtros, somas, médias, agrupamentos e ligação entre tabelas.</dd><dd>SELECT, WHERE, LIKE, COUNT, SUM, AVG, GROUP BY, HAVING, ORDER BY, JOIN, LEFT JOIN, INSERT e DELETE.</dd></div>
-        <div><dt>Python</dt><dd>Primeiro contato, com um script que lê os dados exportados do banco e gera um relatório no Excel.</dd><dd>Aprendi a ler o código e a completar partes dele.</dd></div>
-        <div><dt>Power BI</dt><dd>Um painel completo, com gráficos, cartões e dados lidos da nuvem.</dd><dd>Relacionamento entre tabelas, linha de referência, Power Query e primeiras medidas em DAX.</dd></div>
-        <div><dt>Banco na nuvem</dt><dd>Criação de tabelas em PostgreSQL no Supabase, com chave primária e chave estrangeira.</dd><dd>Quem visita o site pode ler os dados, mas não pode alterar.</dd></div>
-        <div><dt>Publicação</dt><dd>Código no GitHub e site no ar pelo GitHub Pages.</dd><dd>As páginas foram feitas com ajuda de inteligência artificial.</dd></div>
-      </dl>
-    </section>
+tabela["Nome"] = tabela["Nome"].str.strip()
+tabela = tabela.drop_duplicates()
 
-    <section>
-      <h2>Meu plano de estudos</h2>
-      <dl class="temas">
-        <div><dt>1. SQL</dt><dd>Concluído</dd></div>
-        <div><dt>2. Python e Pandas</dt><dd>A seguir: limpar uma planilha bagunçada</dd></div>
-        <div><dt>3. Power BI</dt><dd>Primeiro painel concluído</dd></div>
-        <div><dt>4. Pipelines e ETL</dt><dd>Depois: automatizar o caminho dos dados</dd></div>
-      </dl>
-    </section>
-  </main>
+tabela["Nome"] = tabela["Nome"].str.title()
+tabela["Cidade"] = (
+  tabela["Cidade"].str.strip().str.title()
+)</pre>
+<pre tabindex="0" aria-label="Código em Python, valores e gravação">valor = tabela["Valor"].str.replace("R$ ", "")
+valor = valor.str.replace(",", ".")
+tabela["Valor"] = valor.astype(float)
 
-  <footer><p>Todos os clientes e valores são fictícios. <a href="https://github.com/miguelfrancisca/site-crediario">Ver o código no GitHub</a></p></footer>
-</div>
+banco = sqlite3.connect("crediario.db")
+tabela.to_sql("planilha_limpa", banco,
+              index=False, if_exists="replace")
+banco.close()</pre>
+  </div>
+</section>
+
+<section class="faixa" id="sql">
+  <div>
+    <h2>Três perguntas do negócio, respondidas com SQL</h2>
+    <p class="nota">Cada uma chegou como um pedido de trabalho simulado. Os resultados são do dia do exercício.</p>
+  </div>
+  <div class="consultas">
+    <article class="consulta">
+      <div><h3>Quem está devendo, e quanto?</h3><p>Pedido da equipe de cobrança</p></div>
+<pre tabindex="0" aria-label="Consulta SQL">SELECT c.nome, SUM(p.valor) AS total
+FROM clientes c
+JOIN parcelas p ON p.cliente_id = c.id
+WHERE p.status = 'atrasada'
+GROUP BY c.nome
+ORDER BY total DESC;</pre>
+      <table><thead><tr><th scope="col">Cliente</th><th scope="col">Atraso</th></tr></thead><tbody><tr><td>Diego Rocha</td><td>R$ 100</td></tr><tr><td>Bruno Lima</td><td>R$ 80</td></tr></tbody></table>
+    </article>
+    <article class="consulta">
+      <div><h3>Quem tem parcela média acima de R$ 100?</h3><p>Pedido do gerente comercial</p></div>
+<pre tabindex="0" aria-label="Consulta SQL">SELECT c.nome, AVG(p.valor) AS media
+FROM clientes c
+JOIN parcelas p ON p.cliente_id = c.id
+GROUP BY c.nome
+HAVING AVG(p.valor) &gt; 100
+ORDER BY media DESC;</pre>
+      <table><thead><tr><th scope="col">Cliente</th><th scope="col">Média</th></tr></thead><tbody><tr><td>Elisa Melo</td><td>R$ 200</td></tr><tr><td>Carla Dias</td><td>R$ 150</td></tr></tbody></table>
+    </article>
+    <article class="consulta">
+      <div><h3>Quem se cadastrou, mas ainda não comprou?</h3><p>Pedido do gerente comercial</p></div>
+<pre tabindex="0" aria-label="Consulta SQL">SELECT c.nome, c.cidade
+FROM clientes c
+LEFT JOIN parcelas p ON p.cliente_id = c.id
+WHERE p.id IS NULL;</pre>
+      <table><thead><tr><th scope="col">Cliente</th><th scope="col">Cidade</th></tr></thead><tbody><tr><td>Fábio Nunes</td><td>Campinas</td></tr></tbody></table>
+    </article>
+  </div>
+
+  <div class="espaco">
+    <h2>Duas tabelas, ligadas por uma chave</h2>
+    <p class="nota">Um cliente pode ter várias parcelas, e o banco recusa parcela de um cliente que não existe.</p>
+  </div>
+  <div class="dupla">
+    <div><h3>clientes</h3><table><tbody><tr><td>id</td><td>chave primária</td></tr><tr><td>nome</td><td>texto</td></tr><tr><td>cidade</td><td>texto</td></tr><tr><td>limite</td><td>número</td></tr></tbody></table></div>
+    <div><h3>parcelas</h3><table><tbody><tr><td>id</td><td>chave primária</td></tr><tr><td>cliente_id</td><td>liga com clientes.id</td></tr><tr><td>numero</td><td>número</td></tr><tr><td>valor</td><td>número</td></tr><tr><td>status</td><td>paga, aberta ou atrasada</td></tr></tbody></table></div>
+  </div>
+
+  <div class="espaco"><h2>Erros que encontrei e resolvi</h2></div>
+  <dl class="lista">
+    <div><dt>O total deu 540, e o certo era 180</dt><dd>O comando de cadastro rodou três vezes. Apaguei as repetições, e no banco novo a chave primária impede que aconteça de novo.</dd></div>
+    <div><dt>O filtro não achava o texto</dt><dd>Havia uma diferença de acento entre o dado gravado e a consulta. Acertei a escrita, e a consulta funcionou.</dd></div>
+    <div><dt>O Power BI ligou as colunas erradas</dt><dd>Ele juntou o id do cliente com o id da parcela. Refiz a ligação usando o cliente_id.</dd></div>
+    <div><dt>O id chegou sem tipo definido</dt><dd>Faltava a etapa que avisa o Power BI que a coluna é um número. Recoloquei a etapa no Power Query.</dd></div>
+    <div><dt>O cartão mostrava nomes, e não a quantidade</dt><dd>O Power BI listou os clientes em vez de contar. Troquei o campo para Contagem.</dd></div>
+    <div><dt>O cliente repetido não saía da planilha</dt><dd>Um dos nomes tinha espaços escondidos no começo. Tirei os espaços antes de procurar repetições.</dd></div>
+  </dl>
+</section>
+
+<section class="faixa verde" id="plano">
+  <h2>Meu plano de estudos</h2>
+  <ol class="plano">
+    <li class="feito"><h3>SQL</h3><p>Concluído</p></li>
+    <li class="feito"><h3>Power BI</h3><p>Primeiro painel concluído</p></li>
+    <li class="agora"><h3>Python e Pandas</h3><p>Em andamento, com a primeira limpeza de dados pronta</p></li>
+    <li><h3>Pipelines e ETL</h3><p>A seguir: automatizar o caminho dos dados</p></li>
+  </ol>
+  <div class="espaco"><h2>O que já estudei</h2></div>
+  <dl class="lista">
+    <div><dt>Análise de requisitos</dt><dd>Perguntas ao cliente, regras de negócio, histórias de usuário e critérios de aceite, em três casos práticos.</dd></div>
+    <div><dt>SQL</dt><dd>Filtros, somas, médias, agrupamentos, JOIN, LEFT JOIN, INSERT e DELETE.</dd></div>
+    <div><dt>Python</dt><dd>Leitura de planilhas, limpeza de dados com Pandas e gravação em banco.</dd></div>
+    <div><dt>Power BI</dt><dd>Relacionamento entre tabelas, Power Query, gráficos, cartões e primeiras medidas em DAX.</dd></div>
+    <div><dt>Banco na nuvem</dt><dd>PostgreSQL no Supabase, com chaves e regras de acesso. Quem visita o site lê os dados, mas não altera.</dd></div>
+    <div><dt>Publicação</dt><dd>Código no GitHub e site no GitHub Pages. As páginas foram feitas com ajuda de inteligência artificial.</dd></div>
+  </dl>
+</section>
+</main>
+
+<footer class="faixa topo">
+  <div class="titulo">
+    <div><h2>Veja como foi feito</h2><p>Todos os clientes e valores são fictícios.</p></div>
+    <ul><li><a href="https://github.com/miguelfrancisca/site-crediario">Código do projeto no GitHub</a></li><li><a href="../">Site do Crediário Dona Márcia</a></li></ul>
+  </div>
+</footer>
+
+<script src="../config.js"></script>
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]);
+  const reais = (v, casas = 0) => 'R$ ' + v.toLocaleString('pt-BR', { minimumFractionDigits: casas, maximumFractionDigits: casas });
+  const media = l => l.length ? l.reduce((s, p) => s + p.valor, 0) / l.length : null;
+  const REGRA = 100;
+
+  // Cópia de 3/12/2026, usada enquanto o banco não responde.
+  let clientes = [[1, 'Ana Souza', 'Hortolândia'], [2, 'Bruno Lima', 'Campinas'], [3, 'Carla Dias', 'Hortolândia'], [4, 'Diego Rocha', 'Sumaré'], [5, 'Elisa Melo', 'Campinas'], [6, 'Fábio Nunes', 'Campinas'], [7, 'Gabriela Reis', 'Sumaré']].map(([id, nome, cidade]) => ({ id, nome, cidade }));
+  let parcelas = [[1, 100], [1, 100], [2, 80], [2, 80], [3, 150], [3, 150], [4, 50], [4, 50], [5, 200], [6, 120], [7, 90]].map(([cliente_id, valor]) => ({ cliente_id, valor }));
+  let cidade = null;
+
+  const doCliente = c => parcelas.filter(p => p.cliente_id === c.id);
+  const quantas = n => n === 1 ? '1 parcela' : `${n} parcelas`;
+
+  function desenha() {
+    const lista = clientes.filter(c => !cidade || c.cidade === cidade).map(c => ({ ...c, media: media(doCliente(c)) })).sort((a, b) => b.media - a.media);
+    const max = Math.max(REGRA, ...clientes.map(c => media(doCliente(c)) || 0));
+    const ganham = lista.filter(c => c.media > REGRA).length;
+    const geral = media(lista.flatMap(doCliente));
+    const quem = ganham === 0 ? 'Nenhum cliente ganha' : ganham === 1 ? '1 cliente ganha' : `${ganham} clientes ganham`;
+    $('achado').textContent = `${quem} aumento de limite${cidade ? ` em ${cidade}` : ''}`;
+    $('cartoes').innerHTML = [['Média das parcelas', geral === null ? 'sem dados' : reais(geral, 2)], ['Clientes cadastrados', lista.length], ['Aumento de limite', ganham], ['Sem compras', lista.filter(c => c.media === null).length]].map(([t, v]) => `<div><dt>${t}</dt><dd>${v}</dd></div>`).join('');
+    $('porCliente').style.setProperty('--r', REGRA / max * 100 + '%');
+    $('porCliente').innerHTML = `<div class="linha rotulo"><div></div><div class="trilho"><span>Regra: R$ ${REGRA}</span></div></div>` +
+      lista.map(c => `<div class="linha cliente${c.media > REGRA ? ' passa' : ''}" title="${esc(c.nome)}, ${esc(c.cidade)}: ${quantas(doCliente(c).length)}"><div>${esc(c.nome)}</div><div class="trilho"><i style="width:${(c.media || 0) / max * 100}%"></i></div><b>${c.media === null ? 'nenhuma' : reais(c.media)}</b></div>`).join('');
+    const cidades = [...new Set(clientes.map(c => c.cidade))].map(n => ({ n, m: media(clientes.filter(c => c.cidade === n).flatMap(doCliente)) || 0 })).sort((a, b) => b.m - a.m);
+    const maxC = Math.max(1, ...cidades.map(c => c.m));
+    const foco = document.activeElement && document.activeElement.dataset.cidade;
+    $('porCidade').innerHTML = cidades.map(c => `<button type="button" class="linha" data-cidade="${esc(c.n)}" aria-pressed="${c.n === cidade}"><span>${esc(c.n)}</span><span class="trilho"><i style="width:${c.m / maxC * 100}%"></i></span><b>${reais(c.m)}</b></button>`).join('');
+    if (foco) { const b = [...$('porCidade').children].find(x => x.dataset.cidade === foco); if (b) b.focus(); }
+    $('todas').disabled = !cidade;
+    $('contagem').textContent = `${clientes.length} clientes e ${parcelas.length} parcelas`;
+  }
+  $('porCidade').addEventListener('click', e => {
+    const b = e.target.closest('button');
+    if (b) { cidade = b.dataset.cidade === cidade ? null : b.dataset.cidade; desenha(); }
+  });
+  $('todas').addEventListener('click', () => { cidade = null; desenha(); });
+  desenha();
+
+  async function leBanco() {
+    const { url, chave } = window.SUPABASE || {};
+    if (!url || !chave) return;
+    const le = async consulta => {
+      const r = await fetch(`${url}/rest/v1/${consulta}`, { headers: { apikey: chave } });
+      if (!r.ok) throw new Error(r.status);
+      return r.json();
+    };
+    try {
+      const [c, p] = await Promise.all([le('clientes?select=id,nome,cidade&order=id'), le('parcelas?select=cliente_id,valor&order=id')]);
+      if (!c.length) return;
+      clientes = c; parcelas = p; desenha();
+      $('fonte').textContent = `Dados lidos do banco às ${new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}, quando você abriu a página.`;
+    } catch { $('fonte').textContent = 'O banco não respondeu. Estes são os dados de 3 de dezembro de 2026.'; }
+  }
+  leBanco();
+
+  // Cores do código: textos entre aspas e comandos.
+  document.querySelectorAll('pre').forEach(p => {
+    p.innerHTML = esc(p.textContent).replace(/&quot;/g, '"').replace(/("[^"\n]*"|'[^'\n]*')|\b([A-Z]{2,}|read_excel|strip|drop_duplicates|title|replace|astype|connect|to_sql|close)\b/g, (m, texto) => texto ? `<i>${m}</i>` : `<b>${m}</b>`);
+  });
+
+  // Linhas do mapa, ligadas às caixas onde quer que elas estejam.
+  const fluxo = $('fluxo'), mapa = fluxo.querySelector(':scope > svg');
+  const ligacoes = [['banco', 'api'], ['planilha', 'python'], ['api', 'site'], ['api', 'bi'], ['api', 'sqlite'], ['python', 'sqlite']];
+  const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function liga() {
+    const o = fluxo.getBoundingClientRect(), emPe = matchMedia('(max-width: 48rem)').matches;
+    mapa.innerHTML = ligacoes.map(([de, para], i) => {
+      const a = $('n-' + de).getBoundingClientRect(), b = $('n-' + para).getBoundingClientRect();
+      const x1 = (emPe ? a.left + a.width / 2 : a.right) - o.left, y1 = (emPe ? a.bottom : a.top + a.height / 2) - o.top;
+      const x2 = (emPe ? b.left + b.width / 2 : b.left) - o.left, y2 = (emPe ? b.top : b.top + b.height / 2) - o.top;
+      const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+      const d = emPe ? `M${x1} ${y1}C${x1} ${my} ${x2} ${my} ${x2} ${y2}` : `M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}`;
+      return `<path d="${d}"/>` + (parado ? '' : `<circle r="4"><animateMotion dur="2.6s" repeatCount="indefinite" path="${d}"/></circle>`);
+    }).join('');
+  }
+  const olho = new ResizeObserver(liga);
+  olho.observe(fluxo);
+}
+</script>
 </body>
 </html>
