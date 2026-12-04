@@ -26,6 +26,7 @@ Todos os clientes e valores são fictícios.
 6. **Power BI:** um painel passou a ler as mesmas tabelas do Supabase, com dois gráficos (média por cliente e por cidade) e quatro cartões: média das parcelas, clientes cadastrados, aumento de limite e sem compras. Os dois últimos usam medidas em DAX, que estão na [página dos estudos](https://miguelfrancisca.github.io/site-crediario/estudos/). O arquivo do painel não está neste repositório.
 7. **Python:** limpeza de uma planilha com Pandas (linhas repetidas, espaços, maiúsculas e valores em texto) e gravação em um banco SQLite.
 8. **Painel na web:** a página dos estudos lê o Supabase e mostra os mesmos números do Power BI, com filtro por cidade.
+9. **Treino de SQL:** cinco pedidos de um gerente, respondidos com filtros, ordenação, contagem, soma e média.
 
 ## Como funciona
 
@@ -41,6 +42,11 @@ Supabase (PostgreSQL) → API REST → site no GitHub Pages
 | `estudos/index.html` | A página dos estudos, com o painel ligado ao banco |
 | `config.js` | Endereço do banco e chave pública |
 | `banco.sql` | Tabelas, permissões e dados iniciais |
+| `sql/treino.sql` | Treino de SQL |
+| `python/aula1.ipynb` | Limpeza da planilha com Pandas, passo a passo |
+| `python/planilha.xlsx` | A planilha com erros usada no exercício |
+| `crediario/atualizar.py` | Copia os dados do Supabase para o SQLite |
+| `crediario/crediario.db` | O banco SQLite, para abrir no DB Browser |
 
 A chave em `config.js` é a pública, feita para ficar visível no site. O que ela permite é controlado pelas regras de acesso do banco (Row Level Security).
 
