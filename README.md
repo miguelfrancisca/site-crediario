@@ -2,6 +2,8 @@
 
 **Projeto: Crediário Dona Márcia.** Site que mostra os clientes e as parcelas de um crediário, com os dados lidos de um banco PostgreSQL na nuvem (Supabase).
 
+**Plano de estudos:** [o que já estudei e o que vem a seguir](PLANO_DE_ESTUDOS.md)
+
 **Página dos estudos:** https://miguelfrancisca.github.io/site-crediario/estudos/
 
 **Site do crediário:** https://miguelfrancisca.github.io/site-crediario/
@@ -40,6 +42,7 @@ Supabase (PostgreSQL) → API REST → site no GitHub Pages
 
 | Arquivo | Conteúdo |
 |---|---|
+| `PLANO_DE_ESTUDOS.md` | O que já estudei e o que vou estudar |
 | `index.html` | A página: estrutura, visual e código |
 | `estudos/index.html` | A página dos estudos, com o painel ligado ao banco |
 | `config.js` | Endereço do banco e chave pública |
