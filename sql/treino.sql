@@ -41,7 +41,7 @@ ON parcelas.cliente_id = clientes.id
 GROUP BY clientes.nome
 HAVING AVG(parcelas.valor) > 100;
 
--- 8. Ranking dos clientes pelo limite (função de janela; empates dividem a posição)
+-- 8. Ranking dos clientes pelo limite (função de janela: empates dividem a posição)
 SELECT
     nome,
     limite,
