@@ -114,4 +114,21 @@ GROUP BY c.id ORDER BY c.id;
     banco.executemany("INSERT INTO rotinas_supabase VALUES (?,?,?,?,?)", ROTINAS)
 print(f"rotinas_supabase: {len(ROTINAS)} códigos guardados")
 banco.close()
+# Plano de estudos: cada item do PLANO_DE_ESTUDOS.md vira uma linha da tabela plano_estudos.
+plano = Path(__file__).with_name("PLANO_DE_ESTUDOS.md")
+if plano.exists():
+    itens, assunto = [], ""
+    for linha in plano.read_text(encoding="utf-8").splitlines():
+        if linha.startswith("### "):
+            assunto = linha[4:]
+        elif linha.startswith(("- [x] ", "- [ ] ")):
+            itens.append((assunto, linha[6:], "estudado" if linha[3] == "x" else "a estudar"))
+    banco = sqlite3.connect(Path(__file__).with_name("crediario.db"))
+    with banco:
+        banco.execute("DROP TABLE IF EXISTS plano_estudos")
+        banco.execute("CREATE TABLE plano_estudos (assunto TEXT, tema TEXT, situacao TEXT)")
+        banco.executemany("INSERT INTO plano_estudos VALUES (?,?,?)", itens)
+    banco.close()
+    print(f"plano_estudos: {len(itens)} temas")
+
 anota(f"OK: {len(dados['clientes'])} clientes e {len(dados['parcelas'])} parcelas copiados")
