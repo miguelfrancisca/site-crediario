@@ -1,6 +1,17 @@
 # Copia as tabelas do Supabase para o arquivo crediario.db (SQLite).
-import json, sqlite3, urllib.request
+import json, sqlite3, sys, urllib.request
+from datetime import datetime
 from pathlib import Path
+
+# Log: cada execução deixa uma linha no log.txt, com data, hora e resultado.
+LOG = Path(__file__).with_name("log.txt")
+def anota(texto):
+    with LOG.open("a", encoding="utf-8") as f:
+        f.write(f"{datetime.now():%d/%m/%Y %H:%M:%S}  {texto}\n")
+def falhou(tipo, erro, rastro):
+    anota(f"ERRO: {erro}")
+    sys.__excepthook__(tipo, erro, rastro)
+sys.excepthook = falhou
 
 URL = "https://sygddrsotwggfpayrdlo.supabase.co/rest/v1/"
 CHAVE = "sb_publishable_ypS1gDG8kOkHzxxPtzCB1g_kwsfyzhR"  # chave pública, só leitura
@@ -52,3 +63,55 @@ UNION ALL SELECT 'Sem compras', COUNT(*) FROM clientes
 UNION ALL SELECT 'Aumento de limite', COUNT(*) FROM media_por_cliente WHERE media > 100;
 """)
 banco.close()
+
+# Procedures e functions do Supabase. O SQLite não executa procedures,
+# então guardamos o código delas aqui, para consulta.
+ROTINAS = [
+    ("cadastrar_cliente", "procedure", "Cadastra um cliente novo", """CREATE PROCEDURE cadastrar_cliente(p_id INT, p_nome TEXT, p_cidade TEXT, p_limite INT)
+LANGUAGE SQL
+AS $$
+  INSERT INTO clientes (id, nome, cidade, limite)
+  VALUES (p_id, p_nome, p_cidade, p_limite);
+$$;""", "CALL cadastrar_cliente(8, 'Helena Prado', 'Campinas', 500);"),
+    ("pagar_parcela", "procedure", "Marca uma parcela como paga", """CREATE PROCEDURE pagar_parcela(p_id INT)
+LANGUAGE SQL
+AS $$
+  UPDATE parcelas
+  SET status = 'paga'
+  WHERE id = p_id;
+$$;""", "CALL pagar_parcela(2);"),
+    ("aumentar_limite", "procedure", "Aumenta o limite de um cliente; recusa valor negativo", """CREATE OR REPLACE PROCEDURE aumentar_limite(p_id INT, p_valor INT)
+LANGUAGE SQL
+AS $$
+  UPDATE clientes
+  SET limite = limite + p_valor
+  WHERE id = p_id
+    AND p_valor > 0;
+$$;""", "CALL aumentar_limite(8, 100);"),
+    ("total_devido", "function", "Devolve quanto um cliente ainda deve (0 se nada)", """CREATE OR REPLACE FUNCTION total_devido(p_cliente_id INT)
+RETURNS INT
+LANGUAGE SQL
+AS $$
+  SELECT COALESCE(SUM(valor), 0)
+  FROM parcelas
+  WHERE cliente_id = p_cliente_id
+    AND status <> 'paga';
+$$;""", "SELECT total_devido(4);"),
+]
+banco = sqlite3.connect(Path(__file__).with_name("crediario.db"))
+with banco:
+    banco.executescript("""
+DROP TABLE IF EXISTS rotinas_supabase;
+CREATE TABLE rotinas_supabase (nome TEXT PRIMARY KEY, tipo TEXT, o_que_faz TEXT, codigo TEXT, exemplo_de_uso TEXT);
+DROP VIEW IF EXISTS total_devido;
+-- O mesmo resultado da function total_devido, para todos os clientes.
+CREATE VIEW total_devido AS
+SELECT c.id, c.nome,
+       COALESCE(SUM(CASE WHEN p.status <> 'paga' THEN p.valor END), 0) AS devendo
+FROM clientes c LEFT JOIN parcelas p ON p.cliente_id = c.id
+GROUP BY c.id ORDER BY c.id;
+""")
+    banco.executemany("INSERT INTO rotinas_supabase VALUES (?,?,?,?,?)", ROTINAS)
+print(f"rotinas_supabase: {len(ROTINAS)} códigos guardados")
+banco.close()
+anota(f"OK: {len(dados['clientes'])} clientes e {len(dados['parcelas'])} parcelas copiados")
