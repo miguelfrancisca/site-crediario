@@ -60,3 +60,6 @@ SELECT clientes.nome, medias.media_cliente
 FROM medias
 JOIN clientes ON medias.cliente_id = clientes.id
 WHERE medias.media_cliente > 100;
+
+-- 10. Parcelas com valor acima da média (subconsulta: o SELECT de dentro roda primeiro)
+SELECT id, valor FROM parcelas WHERE valor > (SELECT AVG(valor) FROM parcelas);
