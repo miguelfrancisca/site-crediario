@@ -47,3 +47,16 @@ SELECT
     limite,
     RANK() OVER (ORDER BY limite DESC) AS posicao
 FROM clientes;
+
+-- 9. O Pedido 7 em duas etapas, com WITH (CTE): primeiro as médias, depois o filtro
+WITH medias AS (
+    SELECT
+        cliente_id,
+        AVG(valor) AS media_cliente
+    FROM parcelas
+    GROUP BY cliente_id
+)
+SELECT clientes.nome, medias.media_cliente
+FROM medias
+JOIN clientes ON medias.cliente_id = clientes.id
+WHERE medias.media_cliente > 100;
