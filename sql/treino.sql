@@ -63,3 +63,14 @@ WHERE medias.media_cliente > 100;
 
 -- 10. Parcelas com valor acima da média (subconsulta: o SELECT de dentro roda primeiro)
 SELECT id, valor FROM parcelas WHERE valor > (SELECT AVG(valor) FROM parcelas);
+
+-- 11. Categoria de cada cliente pelo limite (CASE: o primeiro WHEN verdadeiro vence)
+SELECT
+    nome,
+    limite,
+    CASE
+        WHEN limite >= 1000 THEN 'ouro'
+        WHEN limite >= 700 THEN 'prata'
+        ELSE 'bronze'
+    END AS categoria
+FROM clientes;
