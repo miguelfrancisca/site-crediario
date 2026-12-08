@@ -74,3 +74,12 @@ SELECT
         ELSE 'bronze'
     END AS categoria
 FROM clientes;
+
+-- 12. Numerar os clientes pelo limite, sem empates (ROW_NUMBER, com desempate pelo nome)
+SELECT
+    nome,
+    limite,
+    ROW_NUMBER() OVER (
+        ORDER BY limite DESC, nome
+    ) AS numero
+FROM clientes;
