@@ -26,3 +26,24 @@ GROUP BY status;
 SELECT cliente_id, AVG(valor)
 FROM parcelas
 GROUP BY cliente_id;
+
+-- 6. Clientes com média das parcelas acima de 100 (HAVING filtra depois do GROUP BY)
+SELECT cliente_id, AVG(valor)
+FROM parcelas
+GROUP BY cliente_id
+HAVING AVG(valor) > 100;
+
+-- 7. O mesmo pedido, com o nome do cliente (JOIN entre as duas tabelas)
+SELECT clientes.nome, AVG(parcelas.valor)
+FROM parcelas
+JOIN clientes
+ON parcelas.cliente_id = clientes.id
+GROUP BY clientes.nome
+HAVING AVG(parcelas.valor) > 100;
+
+-- 8. Ranking dos clientes pelo limite (função de janela; empates dividem a posição)
+SELECT
+    nome,
+    limite,
+    RANK() OVER (ORDER BY limite DESC) AS posicao
+FROM clientes;
