@@ -46,6 +46,7 @@ Supabase (PostgreSQL) → API REST → site no GitHub Pages
 | `banco.sql` | Tabelas, permissões e dados iniciais |
 | `sql/treino.sql` | Treino de SQL |
 | `python/aula1.ipynb` | Limpeza da planilha com Pandas, passo a passo |
+| `python/clientes_por_cidade.py` | Conta os clientes por cidade, lendo do SQLite com Pandas |
 | `python/planilha.xlsx` | A planilha com erros usada no exercício |
 | `crediario/atualizar.py` | Copia os dados do Supabase para o SQLite |
 | `crediario/crediario.db` | O banco SQLite, para abrir no DB Browser |
