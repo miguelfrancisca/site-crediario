@@ -90,3 +90,10 @@ SELECT
     valor,
     LAG(valor) OVER (ORDER BY id) AS valor_anterior
 FROM parcelas;
+
+-- 14. Soma acumulada das parcelas (SUM com OVER: cada linha soma o próprio valor com tudo o que veio antes)
+SELECT
+    id,
+    valor,
+    SUM(valor) OVER (ORDER BY id) AS acumulado
+FROM parcelas;
