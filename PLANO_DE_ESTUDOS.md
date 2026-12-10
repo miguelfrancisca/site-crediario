@@ -59,7 +59,7 @@ Uma aula por dia: a primeira aula sem [x] é a de **hoje**, e a seguinte é a de
 - [x] `ROW_NUMBER` / `sort_values`: Pedido 12
 - [x] Aula 1: `LAG` no SQL e `shift` no Python (comparar com a linha de cima)
 - [x] Aula 2: Soma acumulada: `SUM() OVER (ORDER BY ...)` no SQL e `cumsum()` no Python
-- [ ] Aula 3: Índices: `CREATE INDEX` e `EXPLAIN QUERY PLAN` (deixar a consulta rápida)
+- [x] Aula 3: Índices: `CREATE INDEX` e `EXPLAIN QUERY PLAN` (deixar a consulta rápida)
 
 ### Projeto e-commerce, versão 1: Python + SQL no meu computador
 Dados reais da Olist (e-commerce brasileiro, Kaggle): pedidos, clientes, produtos, pagamentos, entregas e avaliações.
@@ -124,4 +124,4 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [ ] Inglês técnico, aos poucos (ler a documentação de cada ferramenta)
 - [ ] Começar a mandar currículo para vagas júnior a partir da versão 1
 
-**Hoje:** Aula 3, índices. **Amanhã:** Aula 4, entender o negócio e baixar os dados da Olist.
+**Hoje:** Aula 4, entender o negócio e baixar os dados da Olist. **Amanhã:** Aula 5, criar o repositório `ecommerce-dados`.

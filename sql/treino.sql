@@ -97,3 +97,14 @@ SELECT
     valor,
     SUM(valor) OVER (ORDER BY id) AS acumulado
 FROM parcelas;
+
+-- 15. Índice: deixar rápida a busca das parcelas de um cliente
+-- Antes do índice, o plano mostra "SCAN parcelas" (lê todas as linhas).
+EXPLAIN QUERY PLAN
+SELECT * FROM parcelas WHERE cliente_id = 3;
+
+CREATE INDEX IF NOT EXISTS idx_parcelas_cliente ON parcelas(cliente_id);
+
+-- Depois do índice: "SEARCH parcelas USING INDEX idx_parcelas_cliente (cliente_id=?)" (vai direto).
+EXPLAIN QUERY PLAN
+SELECT * FROM parcelas WHERE cliente_id = 3;
