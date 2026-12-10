@@ -83,3 +83,10 @@ SELECT
         ORDER BY limite DESC, nome
     ) AS numero
 FROM clientes;
+
+-- 13. Valor da parcela anterior (LAG: pega o valor da linha de cima; a primeira fica NULL)
+SELECT
+    id,
+    valor,
+    LAG(valor) OVER (ORDER BY id) AS valor_anterior
+FROM parcelas;
