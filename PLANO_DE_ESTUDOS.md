@@ -67,7 +67,7 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 
 ### Parte 1: Preparar o projeto
 - [x] Aula 4: Entender o negócio e baixar os dados da Olist; conhecer as tabelas e como se ligam
-- [ ] Aula 5: Criar o repositório `ecommerce-data-platform` no GitHub (o projeto já existe em Downloads, com os 9 CSVs da Olist), com pastas e README
+- [x] Aula 5: Criar o repositório [ecommerce-data-platform](https://github.com/miguelfrancisca/ecommerce-data-platform) no GitHub (git init, remote, push)
 - [ ] Aula 6: Python de verdade: funções, `if` e `for` (ler vários arquivos CSV de uma vez)
 
 ### Parte 2: Camada bronze (dados brutos)
@@ -124,4 +124,4 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [ ] Inglês técnico, aos poucos (ler a documentação de cada ferramenta)
 - [ ] Começar a mandar currículo para vagas júnior a partir da versão 1
 
-**Hoje:** Aula 5, criar o repositório `ecommerce-data-platform` no GitHub. **Amanhã:** Aula 6, funções, `if` e `for`.
+**Hoje:** Aula 6, funções, `if` e `for`. **Amanhã:** Aula 7, camada bronze.
