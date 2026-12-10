@@ -49,30 +49,79 @@ Cada fase vira um projeto no GitHub e um vídeo no TikTok [@bugounosdados](https
 
 ## O que vou estudar
 
-### Fase 1: Base forte (agora)
-- [ ] SQL avançado: `WITH` (CTE), subconsultas, `CASE`, `LAG`, `ROW_NUMBER`, soma acumulada, índices
-- [ ] Python de verdade: funções, `if`, `for`, `try/except`, ler dados de APIs
-- [ ] Git e terminal no dia a dia
+Cada aula tem 1 a 2 horas e é feita primeiro em **SQL** e depois em **Python**, fazendo a mesma coisa.
+Uma aula por dia: a primeira aula sem [x] é a de **hoje**, e a seguinte é a de **amanhã**.
 
-### Fase 2: Modelagem de dados
-- [ ] Normalização, chaves, tabelas fato e dimensão (star schema)
-- [ ] dbt: transformar dados com SQL
+### Parte 0: Terminar o SQL avançado
+- [x] `WITH` (CTE): Pedido 9
+- [x] Subconsulta: Pedido 10
+- [x] `CASE`: Pedido 11
+- [x] `ROW_NUMBER` / `sort_values`: Pedido 12
+- [ ] Aula 1: `LAG` no SQL e `shift` no Python (comparar com a linha de cima)
+- [ ] Aula 2: Soma acumulada: `SUM() OVER (ORDER BY ...)` no SQL e `cumsum()` no Python
+- [ ] Aula 3: Índices: `CREATE INDEX` e `EXPLAIN QUERY PLAN` (deixar a consulta rápida)
 
-### Fase 3: Pipelines profissionais
-- [ ] Airflow: orquestrar vários pipelines
-- [ ] Carga incremental: copiar só o que mudou
-- [ ] Qualidade de dados: testes automáticos
+### Projeto e-commerce, versão 1: Python + SQL no meu computador
+Dados reais da Olist (e-commerce brasileiro, Kaggle): pedidos, clientes, produtos, pagamentos, entregas e avaliações.
+Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (tabelas de análise).
 
-### Fase 4: Nuvem e Docker
-- [ ] Docker: empacotar o pipeline
-- [ ] Nuvem: AWS, Google Cloud ou Azure (BigQuery, S3, Data Lake)
+### Parte 1: Preparar o projeto
+- [ ] Aula 4: Entender o negócio e baixar os dados da Olist; conhecer as tabelas e como se ligam
+- [ ] Aula 5: Criar o repositório `ecommerce-dados` no GitHub, com pastas e README
+- [ ] Aula 6: Python de verdade: funções, `if` e `for` (ler vários arquivos CSV de uma vez)
 
-### Fase 5: Big data
-- [ ] Spark (PySpark)
-- [ ] Formatos Parquet e Delta
+### Parte 2: Camada bronze (dados brutos)
+- [ ] Aula 7: Carregar todos os CSVs no banco sem mudar nada (`for` + `to_sql`)
+- [ ] Aula 8: `try/except` e log; conferir se o número de linhas bate com os arquivos
+
+### Parte 3: Camada prata (limpar e validar)
+- [ ] Aula 9: Limpar clientes e produtos: espaços, maiúsculas, duplicados e tipos
+- [ ] Aula 10: Pedidos e datas: `to_datetime` no Python e funções de data no SQL
+- [ ] Aula 11: Qualidade de dados: nulos, chaves sem par, valores negativos e testes automáticos
+- [ ] Aula 12: Modelagem: tabela fato (pedidos) e dimensões (clientes, produtos, datas): star schema
+
+### Parte 4: Camada ouro (responder perguntas)
+- [ ] Aula 13: Vendas por mês, crescimento com `LAG` e acumulado do ano
+- [ ] Aula 14: Produtos mais vendidos por categoria com `ROW_NUMBER`
+- [ ] Aula 15: Clientes recorrentes com `WITH` e `CASE`
+- [ ] Aula 16: Atrasos nas entregas: data prometida contra data entregue
+- [ ] Aula 17: Índices nas tabelas ouro e comparação de tempo
+
+### Parte 5: Automatizar e mostrar
+- [ ] Aula 18: Juntar tudo num `pipeline.py`: bronze → prata → ouro, com log
+- [ ] Aula 19: Agendar o pipeline e testar uma falha de propósito
+- [ ] Aula 20: Dashboard no Power BI com as quatro perguntas
+- [ ] Aula 21: README caprichado, commit e vídeo no TikTok: **versão 1 pronta!**
+
+### Parte 6: Versão 2, dbt
+- [ ] Aula 22: O que é dbt; instalar e criar o projeto
+- [ ] Aula 23: Passar as tabelas prata para modelos dbt
+- [ ] Aula 24: Passar as tabelas ouro para modelos dbt, com `ref()`
+- [ ] Aula 25: Testes do dbt (`unique`, `not_null`) e documentação; vídeo no TikTok
+
+### Parte 7: Versão 3, Docker e Airflow
+- [ ] Aula 26: Docker: o que é, instalar e rodar o primeiro contêiner
+- [ ] Aula 27: Empacotar o pipeline num contêiner
+- [ ] Aula 28: Airflow: subir com Docker e entender DAG e tarefas
+- [ ] Aula 29: Criar a DAG bronze → prata → ouro, com nova tentativa se falhar
+- [ ] Aula 30: Carga incremental: trazer só os pedidos novos; vídeo no TikTok
+
+### Parte 8: Versão 4, Azure
+- [ ] Aula 31: Conta gratuita no Azure, cuidados com custo, e o que é Data Lake
+- [ ] Aula 32: Guardar bronze, prata e ouro no Azure Data Lake Storage
+- [ ] Aula 33: Rodar o pipeline lendo e gravando na nuvem
+- [ ] Aula 34: Ligar o Power BI aos dados na nuvem; vídeo no TikTok
+
+### Parte 9: Versão 5, Spark
+- [ ] Aula 35: O que é Spark e por que existe; instalar o PySpark
+- [ ] Aula 36: Refazer a camada prata em PySpark
+- [ ] Aula 37: Formatos Parquet e Delta
+- [ ] Aula 38: Refazer a camada ouro em Spark SQL
+- [ ] Aula 39: Projeto final no GitHub, vídeo e projeto no currículo: **projeto completo!**
 
 ### Junto com tudo
-- [ ] Inglês técnico, aos poucos
-- [ ] Portfólio: um projeto no GitHub e um vídeo por fase
+- [ ] Git no dia a dia: um commit no fim de cada aula
+- [ ] Inglês técnico, aos poucos (ler a documentação de cada ferramenta)
+- [ ] Começar a mandar currículo para vagas júnior a partir da versão 1
 
-**Próximo passo:** `WITH` (CTE).
+**Hoje:** Aula 1, `LAG` e `shift`. **Amanhã:** Aula 2, soma acumulada.
