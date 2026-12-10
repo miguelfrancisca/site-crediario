@@ -78,7 +78,7 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [ ] Aula 9: Limpar clientes e produtos: espaços, maiúsculas, duplicados e tipos
 - [ ] Aula 10: Pedidos e datas: `to_datetime` no Python e funções de data no SQL
 - [ ] Aula 11: Qualidade de dados: nulos, chaves sem par, valores negativos e testes automáticos
-- [ ] Aula 12: Modelagem: tabela fato (pedidos) e dimensões (clientes, produtos, datas): star schema
+- [ ] Aula 12: Modelagem dimensional (Kimball): tabela fato (pedidos) e dimensões (clientes, produtos, datas): star schema
 
 ### Parte 4: Camada ouro (responder perguntas)
 - [ ] Aula 13: Vendas por mês, crescimento com `LAG` e acumulado do ano
@@ -124,4 +124,4 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [ ] Inglês técnico, aos poucos (ler a documentação de cada ferramenta)
 - [ ] Começar a mandar currículo para vagas júnior a partir da versão 1
 
-**Hoje:** Aula 6, funções, `if` e `for`. **Amanhã:** Aula 7, camada bronze.
+**Próxima aula:** Aula 12, modelagem dimensional (Kimball), antecipada a pedido; depois, a Aula 6 (funções, `if` e `for`). Também: revisar o currículo.
