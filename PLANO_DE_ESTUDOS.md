@@ -106,11 +106,11 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [ ] Aula 29: Criar a DAG bronze → prata → ouro, com nova tentativa se falhar
 - [ ] Aula 30: Carga incremental: trazer só os pedidos novos; vídeo no TikTok
 
-### Parte 8: Versão 4, Azure
-- [ ] Aula 31: Conta gratuita no Azure, cuidados com custo, e o que é Data Lake
-- [ ] Aula 32: Guardar bronze, prata e ouro no Azure Data Lake Storage
-- [ ] Aula 33: Rodar o pipeline lendo e gravando na nuvem
-- [ ] Aula 34: Ligar o Power BI aos dados na nuvem; vídeo no TikTok
+### Parte 8: Versão 4, AWS
+- [ ] Aula 31: Conta gratuita na AWS, alerta de custo e o que é Data Lake
+- [ ] Aula 32: Guardar bronze, prata e ouro no S3
+- [ ] Aula 33: Rodar o pipeline na nuvem com Lambda
+- [ ] Aula 34: Consultar a camada ouro com SQL no Athena ou Redshift e ligar o Power BI; vídeo no TikTok
 
 ### Parte 9: Versão 5, Spark
 - [ ] Aula 35: O que é Spark e por que existe; instalar o PySpark
@@ -118,6 +118,12 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [ ] Aula 37: Formatos Parquet e Delta
 - [ ] Aula 38: Refazer a camada ouro em Spark SQL
 - [ ] Aula 39: Projeto final no GitHub, vídeo e projeto no currículo: **projeto completo!**
+
+### Parte 10: Tempo real com Kafka (avançado)
+- [ ] Aula 40: O que é streaming (tempo real) e batch (em lotes, como o pipeline das 8h)
+- [ ] Aula 41: Kafka com Docker: produtor e consumidor de mensagens
+- [ ] Aula 42: Simular pedidos da Olist chegando em tempo real
+- [ ] Aula 43: Gravar esses pedidos na camada bronze, conforme chegam
 
 ### Junto com tudo
 - [ ] Git no dia a dia: um commit no fim de cada aula
