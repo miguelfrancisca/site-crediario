@@ -71,7 +71,7 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [x] Aula 6: Python de verdade: funções, `if` e `for` (ler os 9 arquivos CSV da Olist de uma vez)
 
 ### Parte 2: Camada bronze (dados brutos)
-- [ ] Aula 7: Carregar todos os CSVs no banco sem mudar nada (`for` + `to_sql`)
+- [x] Aula 7: Carregar todos os CSVs no banco sem mudar nada (`for` + `to_sql`), com prefixo `bronze_` e conferência no SQL (`UNION ALL`)
 - [ ] Aula 8: `try/except` e log; conferir se o número de linhas bate com os arquivos
 
 ### Parte 3: Camada prata (limpar e validar)
@@ -130,4 +130,4 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [ ] Inglês técnico, aos poucos (ler a documentação de cada ferramenta)
 - [ ] Começar a mandar currículo para vagas júnior a partir da versão 1
 
-**Próxima aula:** Aula 7, carregar os 9 CSVs da Olist no banco sem mudar nada (camada bronze, com `for` + `to_sql`). Também: revisar o currículo.
+**Próxima aula:** Aula 8, `try/except` e log; conferir se o número de linhas da bronze bate com os arquivos. Também: revisar o currículo.
