@@ -68,7 +68,7 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 ### Parte 1: Preparar o projeto
 - [x] Aula 4: Entender o negócio e baixar os dados da Olist; conhecer as tabelas e como se ligam
 - [x] Aula 5: Criar o repositório [ecommerce-data-platform](https://github.com/miguelfrancisca/ecommerce-data-platform) no GitHub (git init, remote, push)
-- [ ] Aula 6: Python de verdade: funções, `if` e `for` (ler vários arquivos CSV de uma vez)
+- [x] Aula 6: Python de verdade: funções, `if` e `for` (ler os 9 arquivos CSV da Olist de uma vez)
 
 ### Parte 2: Camada bronze (dados brutos)
 - [ ] Aula 7: Carregar todos os CSVs no banco sem mudar nada (`for` + `to_sql`)
@@ -130,4 +130,4 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [ ] Inglês técnico, aos poucos (ler a documentação de cada ferramenta)
 - [ ] Começar a mandar currículo para vagas júnior a partir da versão 1
 
-**Próxima aula:** Aula 6, funções, `if` e `for` (seguindo a ordem; a Kimball fica na Aula 12, já com o conceito de fato e dimensão visto). Também: revisar o currículo.
+**Próxima aula:** Aula 7, carregar os 9 CSVs da Olist no banco sem mudar nada (camada bronze, com `for` + `to_sql`). Também: revisar o currículo.
