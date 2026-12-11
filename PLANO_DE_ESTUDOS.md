@@ -130,4 +130,4 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [ ] Inglês técnico, aos poucos (ler a documentação de cada ferramenta)
 - [ ] Começar a mandar currículo para vagas júnior a partir da versão 1
 
-**Próxima aula:** Aula 12, modelagem dimensional (Kimball), antecipada a pedido; depois, a Aula 6 (funções, `if` e `for`). Também: revisar o currículo.
+**Próxima aula:** Aula 6, funções, `if` e `for` (seguindo a ordem; a Kimball fica na Aula 12, já com o conceito de fato e dimensão visto). Também: revisar o currículo.
