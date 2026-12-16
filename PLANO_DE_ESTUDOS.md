@@ -72,7 +72,7 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 
 ### Parte 2: Camada bronze (dados brutos)
 - [x] Aula 7: Carregar todos os CSVs no banco sem mudar nada (`for` + `to_sql`), com prefixo `bronze_` e conferência no SQL (`UNION ALL`)
-- [ ] Aula 8: `try/except` e log; conferir se o número de linhas bate com os arquivos
+- [x] Aula 8: `try/except` e log (`logging`); conferir se o número de linhas da bronze bate com os arquivos
 
 ### Parte 3: Camada prata (limpar e validar)
 - [ ] Aula 9: Limpar clientes e produtos: espaços, maiúsculas, duplicados e tipos
@@ -130,4 +130,4 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [ ] Inglês técnico, aos poucos (ler a documentação de cada ferramenta)
 - [ ] Começar a mandar currículo para vagas júnior a partir da versão 1
 
-**Próxima aula:** Aula 8, `try/except` e log; conferir se o número de linhas da bronze bate com os arquivos. Também: revisar o currículo.
+**Próxima aula:** Aula 9, limpar clientes e produtos: espaços, maiúsculas, duplicados e tipos (começo da camada prata). Também: revisar o currículo.
