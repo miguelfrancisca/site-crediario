@@ -75,7 +75,7 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [x] Aula 8: `try/except` e log (`logging`); conferir se o número de linhas da bronze bate com os arquivos
 
 ### Parte 3: Camada prata (limpar e validar)
-- [ ] Aula 9: Limpar clientes e produtos: espaços, maiúsculas, duplicados e tipos
+- [x] Aula 9: Limpar clientes e produtos: CEP com zero (`printf`/`zfill`), nomes, nulos (`COALESCE`/`fillna`), duplicados e tipos
 - [ ] Aula 10: Pedidos e datas: `to_datetime` no Python e funções de data no SQL
 - [ ] Aula 11: Qualidade de dados: nulos, chaves sem par, valores negativos e testes automáticos
 - [ ] Aula 12: Modelagem dimensional (Kimball): tabela fato (pedidos) e dimensões (clientes, produtos, datas): star schema
@@ -130,4 +130,4 @@ Camadas: **bronze** (dados brutos), **prata** (limpos e validados), **ouro** (ta
 - [ ] Inglês técnico, aos poucos (ler a documentação de cada ferramenta)
 - [ ] Começar a mandar currículo para vagas júnior a partir da versão 1
 
-**Próxima aula:** Aula 9, limpar clientes e produtos: espaços, maiúsculas, duplicados e tipos (começo da camada prata). Também: revisar o currículo.
+**Próxima aula:** Aula 10, pedidos e datas: `to_datetime` no Python e funções de data no SQL. Também: revisar o currículo.
